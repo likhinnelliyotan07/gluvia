@@ -46,6 +46,11 @@ GoRouter _buildRouter(AuthCubit authCubit) {
         builder: (context, state) => const LoginPage(),
       ),
       GoRoute(
+        path: RouteConstants.signupPath,
+        name: 'signup',
+        builder: (context, state) => const SignupPage(),
+      ),
+      GoRoute(
         path: RouteConstants.onboardingPath,
         name: 'onboarding',
         builder: (context, state) => const OnboardingPage(),

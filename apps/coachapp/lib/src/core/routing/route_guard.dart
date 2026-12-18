@@ -16,11 +16,12 @@ class AuthRouteGuard {
   /// Returns the redirect target, or `null` to continue.
   String? redirect(BuildContext context, GoRouterState state) {
     final status = _authCubit.state.status;
-    final isOnLogin = state.matchedLocation == RouteConstants.loginPath;
-    if (status == AuthStatus.unauthenticated && !isOnLogin) {
+    final isOnAuthPage = state.matchedLocation == RouteConstants.loginPath ||
+        state.matchedLocation == RouteConstants.signupPath;
+    if (status == AuthStatus.unauthenticated && !isOnAuthPage) {
       return RouteConstants.loginPath;
     }
-    if (status == AuthStatus.authenticated && isOnLogin) {
+    if (status == AuthStatus.authenticated && isOnAuthPage) {
       return RouteConstants.homePath;
     }
     return null;

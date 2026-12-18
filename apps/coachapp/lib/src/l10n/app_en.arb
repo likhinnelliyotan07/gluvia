@@ -59,5 +59,14 @@
   "featureAppointmentsTitle": "Appointments",
   "featureMessagingTitle": "Messages",
   "featureVideoConsultationTitle": "Video Consultation",
-  "featureNotificationsTitle": "Notifications"
+  "featureNotificationsTitle": "Notifications",
+  "signupSubtitle": "Join Gluvia Care.",
+  "loginCreateAccount": "New here? Create an account",
+  "signupTitle": "Create account",
+  "signupNameLabel": "Name",
+  "signupEmailLabel": "Email",
+  "signupPasswordLabel": "Password",
+  "signupSubmitButton": "Sign up",
+  "signupConfirmationPending": "Check your email to confirm your account.",
+  "signupSignInLink": "Already have an account? Sign in"
 }

@@ -1,4 +1,5 @@
 import 'package:glauth/glauth.dart';
+import 'package:glconstants/glconstants.dart';
 import 'package:glnetwork/glnetwork.dart';
 import 'package:glstorage/glstorage.dart';
 import 'package:glutils/glutils.dart';
@@ -23,6 +24,12 @@ Future<void> registerCoreDependencies(AppConfig config) async {
     secureStorage: getIt<SecureStorageService>(),
   );
   getIt.registerLazySingleton<NetworkInfo>(NetworkInfoImpl.new);
-  registerGlAuthDependencies(getIt);
+  registerGlAuthDependencies(
+    getIt,
+    remoteDatasource: SupabaseAuthRemoteDatasource(
+      clientProvider: getIt<SupabaseClientProvider>(),
+      defaultRole: UserRole.healthCoach,
+    ),
+  );
   getIt.registerLazySingleton<AppRouter>(AppRouter.new);
 }

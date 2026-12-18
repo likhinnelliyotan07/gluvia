@@ -42,5 +42,14 @@
   "featureAppointmentsTitle": "അപ്പോയിന്റ്‌മെന്റുകൾ",
   "featureMessagingTitle": "സന്ദേശങ്ങൾ",
   "featureVideoConsultationTitle": "വീഡിയോ കൺസൾട്ടേഷൻ",
-  "featureNotificationsTitle": "അറിയിപ്പുകൾ"
+  "featureNotificationsTitle": "അറിയിപ്പുകൾ",
+  "signupSubtitle": "ഗ്ലൂവിയ ക്ലിനിക്കൽൽ ചേരുക.",
+  "loginCreateAccount": "പുതിയവരാണോ? അക്കൗണ്ട് സൃഷ്ടിക്കുക",
+  "signupTitle": "അക്കൗണ്ട് സൃഷ്ടിക്കുക",
+  "signupNameLabel": "പേര്",
+  "signupEmailLabel": "ഇമെയിൽ",
+  "signupPasswordLabel": "പാസ്‌വേഡ്",
+  "signupSubmitButton": "സൈൻ അപ്പ് ചെയ്യുക",
+  "signupConfirmationPending": "നിങ്ങളുടെ അക്കൗണ്ട് സ്ഥിരീകരിക്കാൻ ഇമെയിൽ പരിശോധിക്കുക.",
+  "signupSignInLink": "നിങ്ങൾക്ക് അക്കൗണ്ട് ഉണ്ടോ? ലോഗിൻ ചെയ്യുക"
 }

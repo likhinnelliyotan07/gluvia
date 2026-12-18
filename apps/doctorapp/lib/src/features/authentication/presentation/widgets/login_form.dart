@@ -90,6 +90,11 @@ class _LoginFormState extends State<LoginForm> {
                     textAlign: TextAlign.center,
                   ),
                 ],
+                const SizedBox(height: GlSpacing.lg),
+                TextButton(
+                  onPressed: () => context.go(RouteConstants.signupPath),
+                  child: Text(l10n.loginCreateAccount),
+                ),
               ],
             ),
           );

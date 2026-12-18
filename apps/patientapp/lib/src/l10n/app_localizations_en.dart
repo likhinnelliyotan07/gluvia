@@ -61,6 +61,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginSubmitButton => 'Sign in';
 
   @override
+  String get loginCreateAccount => 'New here? Create an account';
+
+  @override
+  String get signupTitle => 'Create account';
+
+  @override
+  String get signupSubtitle => 'Join Gluvia Connect.';
+
+  @override
+  String get signupNameLabel => 'Name';
+
+  @override
+  String get signupEmailLabel => 'Email';
+
+  @override
+  String get signupPasswordLabel => 'Password';
+
+  @override
+  String get signupSubmitButton => 'Sign up';
+
+  @override
+  String get signupConfirmationPending =>
+      'Check your email to confirm your account.';
+
+  @override
+  String get signupSignInLink => 'Already have an account? Sign in';
+
+  @override
   String get dashboardTitle => 'Dashboard';
 
   @override

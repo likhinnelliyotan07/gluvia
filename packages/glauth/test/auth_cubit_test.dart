@@ -14,6 +14,15 @@ class _FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<AuthUser?> signUp({
+    required String email,
+    required String password,
+    String? displayName,
+  }) async {
+    throw UnsupportedError('TODO: implement in real datasource');
+  }
+
+  @override
   Future<void> signOut() async {}
 
   @override
@@ -44,6 +53,19 @@ void main() {
       await cubit.signIn(email: 'dev@gluvia.invalid', password: 'secret');
       expect(cubit.state.status, AuthStatus.unauthenticated);
       expect(cubit.state.errorMessage, isNotNull);
+      cubit.close();
+    });
+
+    test('signUp failure maps to unauthenticated with message', () async {
+      final cubit = AuthCubit(repository: _FakeAuthRepository());
+      await cubit.signUp(
+        email: 'dev@gluvia.invalid',
+        password: 'secret',
+        displayName: 'Dev',
+      );
+      expect(cubit.state.status, AuthStatus.unauthenticated);
+      expect(cubit.state.errorMessage, isNotNull);
+      expect(cubit.state.isSignUpConfirmationPending, isFalse);
       cubit.close();
     });
   });

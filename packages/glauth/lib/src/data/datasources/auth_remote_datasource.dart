@@ -8,6 +8,17 @@ abstract class AuthRemoteDatasource {
     required String password,
   });
 
+  /// Signs up remotely; returns the session model when one is created
+  /// immediately, or `null` when email confirmation is required first.
+  Future<SessionModel?> signUp({
+    required String email,
+    required String password,
+    String? displayName,
+  });
+
+  /// Restores the remote session, if the backend has a persisted one.
+  Future<SessionModel?> restoreSession();
+
   /// Signs out remotely.
   Future<void> signOut();
 }
@@ -29,6 +40,20 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       'AuthRemoteDatasourceImpl.signIn is not implemented yet',
     );
   }
+
+  @override
+  Future<SessionModel?> signUp({
+    required String email,
+    required String password,
+    String? displayName,
+  }) async {
+    throw UnimplementedError(
+      'AuthRemoteDatasourceImpl.signUp is not implemented yet',
+    );
+  }
+
+  @override
+  Future<SessionModel?> restoreSession() async => null;
 
   @override
   Future<void> signOut() async {

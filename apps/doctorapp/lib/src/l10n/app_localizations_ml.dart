@@ -139,4 +139,32 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get featureNotificationsTitle => 'അറിയിപ്പുകൾ';
+
+  @override
+  String get signupSubtitle => 'ഗ്ലൂവിയ ക്ലിനിക്കൽൽ ചേരുക.';
+
+  @override
+  String get loginCreateAccount => 'പുതിയവരാണോ? അക്കൗണ്ട് സൃഷ്ടിക്കുക';
+
+  @override
+  String get signupTitle => 'അക്കൗണ്ട് സൃഷ്ടിക്കുക';
+
+  @override
+  String get signupNameLabel => 'പേര്';
+
+  @override
+  String get signupEmailLabel => 'ഇമെയിൽ';
+
+  @override
+  String get signupPasswordLabel => 'പാസ്‌വേഡ്';
+
+  @override
+  String get signupSubmitButton => 'സൈൻ അപ്പ് ചെയ്യുക';
+
+  @override
+  String get signupConfirmationPending =>
+      'നിങ്ങളുടെ അക്കൗണ്ട് സ്ഥിരീകരിക്കാൻ ഇമെയിൽ പരിശോധിക്കുക.';
+
+  @override
+  String get signupSignInLink => 'നിങ്ങൾക്ക് അക്കൗണ്ട് ഉണ്ടോ? ലോഗിൻ ചെയ്യുക';
 }

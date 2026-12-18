@@ -15,6 +15,7 @@ export 'src/domain/repositories/auth_repository.dart';
 export 'src/domain/services/session_manager.dart';
 export 'src/domain/services/permission_service.dart';
 export 'src/domain/usecases/sign_in.dart';
+export 'src/domain/usecases/sign_up.dart';
 export 'src/domain/usecases/sign_out.dart';
 export 'src/domain/usecases/restore_session.dart';
 export 'src/domain/usecases/watch_auth_state.dart';

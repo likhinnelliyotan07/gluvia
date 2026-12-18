@@ -4,7 +4,7 @@ Shared authentication feature: data sources, repository, session management and 
 
 ## Responsibilities
 
-- Authentication contracts (sign in/out, restore, watch).
+- Authentication contracts (sign in/up/out, restore, watch).
 - Session persistence contract (`SessionManager`).
 - Role-based permission abstraction (`PermissionService`) — the backend remains the authority.
 - Global `AuthCubit`/`AuthState` view model used by all apps.
@@ -19,5 +19,5 @@ Shared authentication feature: data sources, repository, session management and 
 
 Dependency direction: this package must never depend on applications or feature packages.
 
-All implementations are scaffolding placeholders with `TODO` markers; no production business logic is included.
+Applications inject a backend-backed `AuthRemoteDatasource` at registration time (see `supabase_integration`'s `SupabaseAuthRemoteDatasource`); with the default placeholder, auth operations deliberately fail instead of faking success.
 

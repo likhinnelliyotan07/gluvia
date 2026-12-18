@@ -33,6 +33,27 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<AuthUser?> signUp({
+    required String email,
+    required String password,
+    String? displayName,
+  }) async {
+    final session = await _remote.signUp(
+      email: email,
+      password: password,
+      displayName: displayName,
+    );
+    if (session == null) {
+      // The backend requires email confirmation before a session exists.
+      return null;
+    }
+    await _local.saveSession(session);
+    final user = session.user.toEntity();
+    _authStateController.add(user);
+    return user;
+  }
+
+  @override
   Future<void> signOut() async {
     await _remote.signOut();
     await _local.clearSession();
@@ -41,7 +62,8 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<AuthUser?> restoreSession() async {
-    final session = await _local.restoreSession();
+    final remoteSession = await _remote.restoreSession();
+    final session = remoteSession ?? await _local.restoreSession();
     if (session == null) return null;
     final entity = session.toEntity();
     if (entity.isExpired) {

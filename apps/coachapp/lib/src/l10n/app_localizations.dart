@@ -427,6 +427,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications'**
   String get featureNotificationsTitle;
+
+  /// No description provided for @signupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Gluvia Care.'**
+  String get signupSubtitle;
+
+  /// No description provided for @loginCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create an account'**
+  String get loginCreateAccount;
+
+  /// No description provided for @signupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get signupTitle;
+
+  /// No description provided for @signupNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get signupNameLabel;
+
+  /// No description provided for @signupEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get signupEmailLabel;
+
+  /// No description provided for @signupPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get signupPasswordLabel;
+
+  /// No description provided for @signupSubmitButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get signupSubmitButton;
+
+  /// No description provided for @signupConfirmationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email to confirm your account.'**
+  String get signupConfirmationPending;
+
+  /// No description provided for @signupSignInLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get signupSignInLink;
 }
 
 class _AppLocalizationsDelegate

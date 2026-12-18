@@ -5,8 +5,8 @@ import 'auth_state.dart';
 
 /// Global authentication view model.
 ///
-/// Kept intentionally small: sign in, sign out and session restore. All
-/// rules live in the repository/use cases.
+/// Kept intentionally small: sign in, sign up, sign out and session
+/// restore. All rules live in the repository/use cases.
 class AuthCubit extends Cubit<AuthState> {
   /// Creates the cubit.
   AuthCubit({required AuthRepository repository})
@@ -22,6 +22,50 @@ class AuthCubit extends Cubit<AuthState> {
       final user = await _repository.signIn(email: email, password: password);
       if (user == null) {
         emit(const AuthState(status: AuthStatus.unauthenticated));
+      } else {
+        emit(AuthState(status: AuthStatus.authenticated, user: user));
+      }
+    } on GlAuthException catch (error) {
+      emit(
+        AuthState(
+          status: AuthStatus.unauthenticated,
+          errorMessage: error.message,
+        ),
+      );
+    } catch (error) {
+      emit(
+        AuthState(
+          status: AuthStatus.unauthenticated,
+          errorMessage: error.toString(),
+        ),
+      );
+    }
+  }
+
+  /// Attempts to sign up with [email]/[password] and an optional
+  /// [displayName].
+  ///
+  /// Emits [AuthState.isSignUpConfirmationPending] when the backend
+  /// requires email confirmation before a session exists.
+  Future<void> signUp({
+    required String email,
+    required String password,
+    String? displayName,
+  }) async {
+    emit(const AuthState(status: AuthStatus.unknown));
+    try {
+      final user = await _repository.signUp(
+        email: email,
+        password: password,
+        displayName: displayName,
+      );
+      if (user == null) {
+        emit(
+          const AuthState(
+            status: AuthStatus.unauthenticated,
+            isSignUpConfirmationPending: true,
+          ),
+        );
       } else {
         emit(AuthState(status: AuthStatus.authenticated, user: user));
       }

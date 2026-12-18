@@ -43,6 +43,11 @@ GoRouter _buildRouter(AuthCubit authCubit) {
         name: 'login',
         builder: (context, state) => const LoginPage(),
       ),
+      GoRoute(
+        path: RouteConstants.signupPath,
+        name: 'signup',
+        builder: (context, state) => const SignupPage(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),

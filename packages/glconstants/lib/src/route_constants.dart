@@ -6,6 +6,9 @@ abstract final class RouteConstants {
   /// Sign-in page.
   static const String loginPath = '/login';
 
+  /// Sign-up page.
+  static const String signupPath = '/signup';
+
   /// Onboarding page.
   static const String onboardingPath = '/onboarding';
 

@@ -9,13 +9,20 @@ import '../presentation/auth_cubit.dart';
 
 /// Registers the authentication layer for an application.
 ///
+/// [remoteDatasource] lets an application compose a backend-backed data
+/// source (e.g. the Supabase integration) while this package stays free
+/// of backend dependencies; it defaults to the placeholder.
+///
 /// The [SessionManager] contract is intentionally not registered here
 /// yet; it will be backed by the glstorage secure storage once session
 /// persistence is implemented.
-void registerGlAuthDependencies(GetIt getIt) {
+void registerGlAuthDependencies(
+  GetIt getIt, {
+  AuthRemoteDatasource? remoteDatasource,
+}) {
   getIt
     ..registerLazySingleton<AuthRemoteDatasource>(
-      AuthRemoteDatasourceImpl.new,
+      () => remoteDatasource ?? const AuthRemoteDatasourceImpl(),
     )
     ..registerLazySingleton<AuthLocalDatasource>(
       AuthLocalDatasourceImpl.new,
