@@ -1,12 +1,31 @@
 #!/usr/bin/env bash
 # Unified monorepo runner for Gluvia.
-# Usage: ./scripts/monorepo.sh [all|get|l10n|format|format-check|analyze|test|web|clean]
+# Usage: ./scripts/monorepo.sh [setup|all|get|l10n|format|format-check|analyze|test|web|clean]
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 CMD="${1:-all}"
+
+run_setup() {
+  echo "==> Checking Flutter & Dart..."
+  flutter --version
+  if ! command -v melos >/dev/null 2>&1; then
+    echo "==> Installing melos..."
+    dart pub global activate melos
+  fi
+  echo "==> Setting up .env files from .env.example..."
+  for app_dir in apps/*; do
+    if [ -f "$app_dir/.env.example" ] && [ ! -f "$app_dir/.env" ]; then
+      cp "$app_dir/.env.example" "$app_dir/.env"
+      echo "  -> Created $app_dir/.env"
+    fi
+  done
+  run_pub_get
+  run_l10n
+  echo "Setup complete."
+}
 
 run_pub_get() {
   echo "==> Running flutter pub get across workspace..."
@@ -68,6 +87,9 @@ run_clean() {
 }
 
 case "$CMD" in
+  setup)
+    run_setup
+    ;;
   all)
     run_pub_get
     run_l10n
@@ -103,7 +125,7 @@ case "$CMD" in
     run_clean
     ;;
   *)
-    echo "Usage: $0 [all|get|l10n|format|format-check|analyze|test|web|clean]" >&2
+    echo "Usage: $0 [setup|all|get|l10n|format|format-check|analyze|test|web|clean]" >&2
     exit 1
     ;;
 esac
