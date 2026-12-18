@@ -1,0 +1,21 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+coverage/
+lib/generated_pluginRegistrant.dart
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Melos
+.melos/
+
+# The workspace pubspec.lock is committed for reproducible resolution.

@@ -1,0 +1,21 @@
+name: glutils
+description: 'Shared utilities: formatters, validators, extensions, helpers and logging.'
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  glconstants:
+    path: ../glconstants
+  intl: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

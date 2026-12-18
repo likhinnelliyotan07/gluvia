@@ -1,0 +1,15 @@
+# Shared static analysis configuration for the Gluvia workspace.
+#
+# Every workspace package includes this file from its own
+# analysis_options.yaml via a relative `include` path, so conventions are
+# enforced consistently across all apps and packages.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    - always_declare_return_types

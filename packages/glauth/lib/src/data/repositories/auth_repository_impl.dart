@@ -1,0 +1,62 @@
+import 'dart:async';
+
+import '../../domain/entities/auth_user.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../datasources/auth_local_datasource.dart';
+import '../datasources/auth_remote_datasource.dart';
+
+/// Implementation of [AuthRepository] coordinating remote and local
+/// data sources.
+class AuthRepositoryImpl implements AuthRepository {
+  /// Creates the repository.
+  AuthRepositoryImpl({
+    required AuthRemoteDatasource remote,
+    required AuthLocalDatasource local,
+  })  : _remote = remote,
+        _local = local;
+
+  final AuthRemoteDatasource _remote;
+  final AuthLocalDatasource _local;
+  final StreamController<AuthUser?> _authStateController =
+      StreamController<AuthUser?>.broadcast();
+
+  @override
+  Future<AuthUser?> signIn({
+    required String email,
+    required String password,
+  }) async {
+    final session = await _remote.signIn(email: email, password: password);
+    await _local.saveSession(session);
+    final user = session.user.toEntity();
+    _authStateController.add(user);
+    return user;
+  }
+
+  @override
+  Future<void> signOut() async {
+    await _remote.signOut();
+    await _local.clearSession();
+    _authStateController.add(null);
+  }
+
+  @override
+  Future<AuthUser?> restoreSession() async {
+    final session = await _local.restoreSession();
+    if (session == null) return null;
+    final entity = session.toEntity();
+    if (entity.isExpired) {
+      await _local.clearSession();
+      return null;
+    }
+    _authStateController.add(entity.user);
+    return entity.user;
+  }
+
+  @override
+  Stream<AuthUser?> watchAuthState() => _authStateController.stream;
+
+  /// Releases internal resources.
+  void dispose() {
+    _authStateController.close();
+  }
+}

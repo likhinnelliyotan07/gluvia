@@ -1,0 +1,5 @@
+# Gluvia local Supabase configuration placeholder.
+project_id = "gluvia"
+
+# TODO(supabase): configure auth providers, storage buckets and
+# edge function settings when the local stack is set up.

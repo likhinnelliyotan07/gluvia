@@ -1,0 +1,33 @@
+import 'package:get_it/get_it.dart';
+
+import '../data/datasources/auth_local_datasource.dart';
+import '../data/datasources/auth_remote_datasource.dart';
+import '../data/repositories/auth_repository_impl.dart';
+import '../domain/repositories/auth_repository.dart';
+import '../domain/services/permission_service.dart';
+import '../presentation/auth_cubit.dart';
+
+/// Registers the authentication layer for an application.
+///
+/// The [SessionManager] contract is intentionally not registered here
+/// yet; it will be backed by the glstorage secure storage once session
+/// persistence is implemented.
+void registerGlAuthDependencies(GetIt getIt) {
+  getIt
+    ..registerLazySingleton<AuthRemoteDatasource>(
+      AuthRemoteDatasourceImpl.new,
+    )
+    ..registerLazySingleton<AuthLocalDatasource>(
+      AuthLocalDatasourceImpl.new,
+    )
+    ..registerLazySingleton<AuthRepository>(
+      () => AuthRepositoryImpl(
+        remote: getIt<AuthRemoteDatasource>(),
+        local: getIt<AuthLocalDatasource>(),
+      ),
+    )
+    ..registerLazySingleton<PermissionService>(RolePermissionService.new)
+    ..registerLazySingleton<AuthCubit>(
+      () => AuthCubit(repository: getIt<AuthRepository>()),
+    );
+}

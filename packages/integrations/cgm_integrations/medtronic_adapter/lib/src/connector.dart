@@ -1,0 +1,35 @@
+import 'package:cgm_core/cgm_core.dart';
+
+/// Placeholder connector for Medtronic devices.
+///
+/// TODO(medtronic): implement against the vendor's public integration once
+/// available; until then every operation is a safe no-op.
+class MedtronicCgmConnector implements CgmDeviceConnector {
+  /// Creates the connector.
+  const MedtronicCgmConnector();
+
+  @override
+  CgmVendorDescriptor get descriptor => CgmVendorDescriptor(
+        vendorId: 'medtronic',
+        displayName: 'Medtronic',
+        capabilities: const CgmCapabilities({
+          CgmCapability.realtimeStreaming,
+          CgmCapability.historicalSync,
+        }),
+      );
+
+  @override
+  Future<bool> connect() async => false;
+
+  @override
+  Future<void> disconnect() async {}
+
+  @override
+  Stream<CgmRawReading> startRealtimeSession() => const Stream.empty();
+
+  @override
+  Future<List<CgmRawReading>> fetchRecentReadings({
+    required Duration window,
+  }) async =>
+      const <CgmRawReading>[];
+}

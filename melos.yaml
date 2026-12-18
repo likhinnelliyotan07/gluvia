@@ -1,0 +1,11 @@
+# Melos workspace marker for the Gluvia monorepo.
+#
+# NOTE: Melos v6+ (this workspace pins Melos v8) no longer reads this file
+# for configuration. All Melos configuration lives in the root
+# `pubspec.yaml`:
+#   - package discovery: the `workspace:` field (pub workspaces)
+#   - scripts (analyze, format, test, clean, gen:l10n, app:*, build:*):
+#     the `melos: scripts:` section
+#
+# This file is kept only as a documentation pointer so the workspace
+# structure matches the documented repository layout.

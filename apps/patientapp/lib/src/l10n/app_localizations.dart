@@ -1,0 +1,415 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_ml.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ml')
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluvia Connect'**
+  String get appName;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get commonLoading;
+
+  /// No description provided for @commonErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get commonErrorTitle;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get commonRetry;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @commonConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get commonConfirm;
+
+  /// No description provided for @commonOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get commonOk;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
+
+  /// No description provided for @commonEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get commonEmptyTitle;
+
+  /// No description provided for @commonEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Content will appear once data becomes available.'**
+  String get commonEmptyMessage;
+
+  /// No description provided for @commonLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get commonLogout;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back to Gluvia Connect.'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get loginEmailLabel;
+
+  /// No description provided for @loginPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get loginPasswordLabel;
+
+  /// No description provided for @loginSubmitButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginSubmitButton;
+
+  /// No description provided for @dashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboardTitle;
+
+  /// No description provided for @dashboardGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String dashboardGreeting(Object name);
+
+  /// No description provided for @glucoseLatestReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest glucose'**
+  String get glucoseLatestReading;
+
+  /// No description provided for @glucoseHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Glucose history'**
+  String get glucoseHistory;
+
+  /// No description provided for @glucoseUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'mg/dL'**
+  String get glucoseUnitLabel;
+
+  /// No description provided for @appointmentsUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming appointments'**
+  String get appointmentsUpcoming;
+
+  /// No description provided for @appointmentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointments scheduled.'**
+  String get appointmentsEmpty;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileEditButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profileEditButton;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @onboardingWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Gluvia Connect'**
+  String get onboardingWelcome;
+
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @featureAuthenticationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get featureAuthenticationTitle;
+
+  /// No description provided for @featureDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get featureDashboardTitle;
+
+  /// No description provided for @featureOnboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Onboarding'**
+  String get featureOnboardingTitle;
+
+  /// No description provided for @featureCareTeamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Care Team'**
+  String get featureCareTeamTitle;
+
+  /// No description provided for @featureFoodDiaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Diary'**
+  String get featureFoodDiaryTitle;
+
+  /// No description provided for @featureActivityTrackingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Tracking'**
+  String get featureActivityTrackingTitle;
+
+  /// No description provided for @featureProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get featureProfileTitle;
+
+  /// No description provided for @featureSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get featureSettingsTitle;
+
+  /// No description provided for @featureCgmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Glucose (CGM)'**
+  String get featureCgmTitle;
+
+  /// No description provided for @featureGlucoseReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Glucose Reports'**
+  String get featureGlucoseReportsTitle;
+
+  /// No description provided for @featureHealthTrackingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Tracking'**
+  String get featureHealthTrackingTitle;
+
+  /// No description provided for @featureAppointmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get featureAppointmentsTitle;
+
+  /// No description provided for @featureHealthPlansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Plans'**
+  String get featureHealthPlansTitle;
+
+  /// No description provided for @featureMealPlansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal Plans'**
+  String get featureMealPlansTitle;
+
+  /// No description provided for @featureWorkoutPlansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout Plans'**
+  String get featureWorkoutPlansTitle;
+
+  /// No description provided for @featureMessagingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get featureMessagingTitle;
+
+  /// No description provided for @featureVideoConsultationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Video Consultation'**
+  String get featureVideoConsultationTitle;
+
+  /// No description provided for @featureNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get featureNotificationsTitle;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ml'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'ml':
+      return AppLocalizationsMl();
+  }
+
+  throw FlutterError(
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
+}

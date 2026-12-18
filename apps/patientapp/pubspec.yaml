@@ -1,0 +1,83 @@
+name: patientapp
+description: Gluvia Connect — Gluvia patient application.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.6.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^8.1.6
+  equatable: ^2.1.0
+  get_it: ^8.3.0
+  go_router: ">=14.0.0 <20.0.0"
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  gldesign:
+    path: ../../packages/gldesign
+  glui:
+    path: ../../packages/glui
+  glconstants:
+    path: ../../packages/glconstants
+  glcore:
+    path: ../../packages/glcore
+  glnetwork:
+    path: ../../packages/glnetwork
+  glauth:
+    path: ../../packages/glauth
+  glmodels:
+    path: ../../packages/glmodels
+  glstorage:
+    path: ../../packages/glstorage
+  glutils:
+    path: ../../packages/glutils
+  supabase_integration:
+    path: ../../packages/integrations/supabase_integration
+  video_integration:
+    path: ../../packages/integrations/video_integration
+  notification_integration:
+    path: ../../packages/integrations/notification_integration
+  cgm:
+    path: ../../packages/features/cgm
+  reports:
+    path: ../../packages/features/reports
+  health_tracking:
+    path: ../../packages/features/health_tracking
+  appointments:
+    path: ../../packages/features/appointments
+  health_plans:
+    path: ../../packages/features/health_plans
+  meal_plans:
+    path: ../../packages/features/meal_plans
+  workout_plans:
+    path: ../../packages/features/workout_plans
+  messaging:
+    path: ../../packages/features/messaging
+  video_consultation:
+    path: ../../packages/features/video_consultation
+  notifications:
+    path: ../../packages/features/notifications
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/images/common/
+    - assets/images/onboarding/
+    - assets/images/placeholders/
+    - assets/icons/
+    - assets/animations/
+    - assets/fonts/
+    - assets/placeholders/

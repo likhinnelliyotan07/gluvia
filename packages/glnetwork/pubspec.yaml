@@ -1,0 +1,26 @@
+name: glnetwork
+description: 'Network layer: HTTP client, interceptors, exceptions, request/response handling, connectivity.'
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  equatable: ^2.1.0
+  glconstants:
+    path: ../glconstants
+  glcore:
+    path: ../glcore
+  glutils:
+    path: ../glutils
+  http: ^1.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

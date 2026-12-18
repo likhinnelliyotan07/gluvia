@@ -1,0 +1,109 @@
+name: gluvia
+description: 'Gluvia monorepo workspace root (apps, shared packages, integrations).'
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+workspace:
+  - apps/patientapp
+  - apps/doctorapp
+  - apps/coachapp
+  - packages/gldesign
+  - packages/glui
+  - packages/glconstants
+  - packages/glcore
+  - packages/glnetwork
+  - packages/glauth
+  - packages/glmodels
+  - packages/glstorage
+  - packages/glutils
+  - packages/features/patient_management
+  - packages/features/cgm
+  - packages/features/appointments
+  - packages/features/clinical_records
+  - packages/features/prescriptions
+  - packages/features/health_tracking
+  - packages/features/health_plans
+  - packages/features/meal_plans
+  - packages/features/workout_plans
+  - packages/features/messaging
+  - packages/features/video_consultation
+  - packages/features/notifications
+  - packages/features/reports
+  - packages/integrations/supabase_integration
+  - packages/integrations/cgm_integrations/cgm_core
+  - packages/integrations/cgm_integrations/abbott_adapter
+  - packages/integrations/cgm_integrations/dexcom_adapter
+  - packages/integrations/cgm_integrations/medtronic_adapter
+  - packages/integrations/video_integration
+  - packages/integrations/notification_integration
+
+dev_dependencies:
+  flutter:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  melos: ^8.11.1
+
+melos:
+  scripts:
+    analyze:
+      description: Run `dart analyze` in every workspace package.
+      exec: dart analyze .
+    format:
+      description: Format all Dart sources in the workspace.
+      exec: dart format .
+    format:check:
+      description: Verify formatting without writing changes.
+      exec: dart format --output=none --set-exit-if-changed .
+    test:
+      description: Run `flutter test` in every package that has tests.
+      exec: flutter test
+      packageFilters:
+        dirExists:
+          - test
+    clean:
+      description: Run `flutter clean` in every package (bootstrap afterwards).
+      exec: flutter clean
+    gen:l10n:
+      description: Generate localization classes for every application.
+      exec: flutter gen-l10n
+      packageFilters:
+        fileExists:
+          - l10n.yaml
+    app:patient:
+      description: Run the Gluvia Connect patient app (pass -d to pick a device).
+      exec: flutter run
+      packageFilters:
+        scope:
+          - patientapp
+    app:doctor:
+      description: Run the Gluvia Clinical doctor app (pass -d to pick a device).
+      exec: flutter run
+      packageFilters:
+        scope:
+          - doctorapp
+    app:coach:
+      description: Run the Gluvia Care coach/admin app (pass -d to pick a device).
+      exec: flutter run
+      packageFilters:
+        scope:
+          - coachapp
+    build:web:patient:
+      description: Build the patient app for web.
+      exec: flutter build web
+      packageFilters:
+        scope:
+          - patientapp
+    build:web:doctor:
+      description: Build the doctor app for web.
+      exec: flutter build web
+      packageFilters:
+        scope:
+          - doctorapp
+    build:web:coach:
+      description: Build the coach app for web.
+      exec: flutter build web
+      packageFilters:
+        scope:
+          - coachapp

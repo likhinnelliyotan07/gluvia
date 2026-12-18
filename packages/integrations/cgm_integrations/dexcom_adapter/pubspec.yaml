@@ -1,0 +1,23 @@
+name: dexcom_adapter
+description: 'Dexcom CGM adapter implementing the cgm_core contracts (placeholder).'
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cgm_core:
+    path: ../cgm_core
+  equatable: ^2.1.0
+  glcore:
+    path: ../../../glcore
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

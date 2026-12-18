@@ -1,0 +1,23 @@
+name: glstorage
+description: 'Storage layer: secure storage, local storage, cache and preferences abstractions.'
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  glconstants:
+    path: ../glconstants
+  glcore:
+    path: ../glcore
+  get_it: ^8.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

@@ -1,0 +1,21 @@
+name: cgm_core
+description: 'Provider-neutral CGM integration contracts: connectors, capabilities, entities and adapter registry.'
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  equatable: ^2.1.0
+  glcore:
+    path: ../../../glcore
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
