@@ -107,3 +107,9 @@ melos:
       packageFilters:
         scope:
           - coachapp
+    build:web:all:
+      description: Build web releases for all three apps.
+      run: ./scripts/monorepo.sh web
+    all:
+      description: Run pub get, l10n generation, formatting, analysis, and tests across the monorepo.
+      run: ./scripts/monorepo.sh all
