@@ -18,10 +18,12 @@ class AuthRouteGuard {
     final status = _authCubit.state.status;
     final isOnAuthPage = state.matchedLocation == RouteConstants.loginPath ||
         state.matchedLocation == RouteConstants.signupPath;
-    if (status == AuthStatus.unauthenticated && !isOnAuthPage) {
+    final isOnPublicPage =
+        isOnAuthPage || state.matchedLocation == RouteConstants.splashPath;
+    if (status == AuthStatus.unauthenticated && !isOnPublicPage) {
       return RouteConstants.loginPath;
     }
-    if (status == AuthStatus.authenticated && isOnAuthPage) {
+    if (status == AuthStatus.authenticated && isOnPublicPage) {
       return RouteConstants.homePath;
     }
     return null;

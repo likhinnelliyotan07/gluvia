@@ -83,3 +83,6 @@ flutter:
     - assets/animations/
     - assets/fonts/
     - assets/placeholders/
+    - assets/themes/
+    - assets/l10n/
+    - assets/dimensions/

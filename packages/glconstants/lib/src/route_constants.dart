@@ -3,6 +3,9 @@ abstract final class RouteConstants {
   /// Root path.
   static const String rootPath = '/';
 
+  /// Splash / welcome screen path.
+  static const String splashPath = '/splash';
+
   /// Sign-in page.
   static const String loginPath = '/login';
 

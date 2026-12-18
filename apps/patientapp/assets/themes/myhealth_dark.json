@@ -1,0 +1,37 @@
+{
+  "name": "myhealth_dark",
+  "brightness": "dark",
+  "colors": {
+    "primary": "#6DA0F0",
+    "onPrimary": "#0A1E3D",
+    "primaryContainer": "#1E4B94",
+    "onPrimaryContainer": "#DCE7FE",
+    "secondary": "#5CC486",
+    "onSecondary": "#0B2918",
+    "background": "#101622",
+    "surface": "#161E2E",
+    "surfaceAlt": "#1D273B",
+    "textPrimary": "#EEF3FC",
+    "textSecondary": "#B8C4D9",
+    "outline": "#384764",
+    "success": "#5CC486",
+    "warning": "#FBC02D",
+    "danger": "#EF7676",
+    "info": "#6DA0F0"
+  },
+  "splash": {
+    "backgroundTop": "#101622",
+    "backgroundBottom": "#182338",
+    "blobColor1": "#1F2E49",
+    "blobColor2": "#1A263D",
+    "plusSymbolColor": "#2A3E61",
+    "showMedicalPlus": false,
+    "logoPrimary": "#6DA0F0",
+    "logoSecondary": "#5CC486",
+    "titleColor": "#87B3F5",
+    "taglineColor": "#EEF3FC",
+    "descriptionColor": "#C8D4E8",
+    "buttonBackground": "#3A7AE0",
+    "buttonForeground": "#FFFFFF"
+  }
+}

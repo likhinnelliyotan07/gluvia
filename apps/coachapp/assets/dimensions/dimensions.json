@@ -1,0 +1,41 @@
+{
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48,
+    "xxxl": 64
+  },
+  "radius": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "pill": 999
+  },
+  "splash": {
+    "horizontalPadding": 28,
+    "topPadding": 24,
+    "bottomPadding": 32,
+    "logoSize": 66,
+    "logoToTitleSpacing": 10,
+    "titleFontSize": 34,
+    "taglineFontSize": 17,
+    "descriptionFontSize": 15,
+    "titleToTaglineSpacing": 6,
+    "taglineToDescriptionSpacing": 16,
+    "descriptionToIllustrationSpacing": 10,
+    "illustrationMaxHeight": 320,
+    "illustrationToButtonSpacing": 16,
+    "buttonWidth": 224,
+    "buttonHeight": 52,
+    "buttonFontSize": 17,
+    "buttonIconSize": 20,
+    "buttonIconSpacing": 8,
+    "maxContentWidth": 420,
+    "languageChipHeight": 30,
+    "languageChipFontSize": 12,
+    "languageChipSpacing": 6
+  }
+}

@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:glconstants/glconstants.dart';
 import 'package:gldesign/gldesign.dart';
 
-/// Brand-specific theme configuration for Gluvia Care.
+/// Brand-specific theme configuration for Gluvia Care (TeamWell).
 ///
-/// Consumes the shared [GlTheme] tokens; product-level overrides are added
-/// here without introducing hardcoded styling values.
+/// Loads named theme JSONs (`teamwell_light.json`, `teamwell_dark.json`) and
+/// dimension tokens (`dimensions.json`) from bundled assets.
 abstract final class CoachAppTheme {
-  /// Light theme.
-  static ThemeData get light => GlTheme.light().copyWith(
-      // TODO(theme): product-level light overrides.
+  /// Reactive theme controller backed by JSON theme files.
+  static final GlThemeController controller = GlThemeController();
+
+  /// Loads theme and dimension JSONs from assets.
+  static Future<void> load() => controller.loadThemes(
+        lightThemeAsset: AssetConstants.themeJson('teamwell_light'),
+        darkThemeAsset: AssetConstants.themeJson('teamwell_dark'),
+        dimensionsAsset: AssetConstants.dimensionsFile,
       );
 
+  /// Light theme.
+  static ThemeData get light => controller.lightTheme;
+
   /// Dark theme.
-  static ThemeData get dark => GlTheme.dark().copyWith(
-      // TODO(theme): product-level dark overrides.
-      );
+  static ThemeData get dark => controller.darkTheme;
 }

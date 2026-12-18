@@ -1,13 +1,16 @@
-/// Asset directory conventions.
+/// Asset directory and filename conventions.
 ///
-/// Only directories are listed; individual asset filenames are added when
-/// the assets are committed, to avoid broken references.
+/// Centralizes all asset paths so widgets and loaders never hardcode paths.
 abstract final class AssetConstants {
   /// Shared images.
   static const String imagesCommonDir = 'assets/images/common/';
 
   /// Onboarding imagery.
   static const String imagesOnboardingDir = 'assets/images/onboarding/';
+
+  /// Splash illustration asset path.
+  static const String splashIllustration =
+      '${imagesOnboardingDir}splash_illustration.png';
 
   /// Placeholder imagery.
   static const String imagesPlaceholdersDir = 'assets/images/placeholders/';
@@ -23,4 +26,22 @@ abstract final class AssetConstants {
 
   /// Generic placeholder files.
   static const String placeholdersDir = 'assets/placeholders/';
+
+  /// JSON theme directory.
+  static const String themesDir = 'assets/themes/';
+
+  /// JSON localization directory.
+  static const String l10nDir = 'assets/l10n/';
+
+  /// JSON dimensions directory.
+  static const String dimensionsDir = 'assets/dimensions/';
+
+  /// Default dimensions JSON file.
+  static const String dimensionsFile = '${dimensionsDir}dimensions.json';
+
+  /// Returns the asset path for a named theme JSON file.
+  static String themeJson(String themeName) => '$themesDir$themeName.json';
+
+  /// Returns the asset path for a locale JSON file (e.g. `en`, `hi`, `ml`).
+  static String localeJson(String languageCode) => '$l10nDir$languageCode.json';
 }

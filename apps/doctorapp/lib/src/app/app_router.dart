@@ -7,6 +7,7 @@ import '../core/routing/go_router_auth_refresh.dart';
 import '../core/routing/route_guard.dart';
 import '../features/authentication/authentication.dart';
 import '../features/dashboard/dashboard.dart';
+import '../features/splash/presentation/view/splash_page.dart';
 import '../features/patients/patients.dart';
 import '../features/patient_workspace/patient_workspace.dart';
 import '../features/cgm_review/cgm_review.dart';
@@ -33,11 +34,16 @@ class AppRouter {
 
 GoRouter _buildRouter(AuthCubit authCubit) {
   return GoRouter(
-    initialLocation: RouteConstants.homePath,
+    initialLocation: RouteConstants.splashPath,
     refreshListenable: GoRouterAuthRefresh(authCubit.stream),
     redirect: (context, state) =>
         AuthRouteGuard(authCubit).redirect(context, state),
     routes: [
+      GoRoute(
+        path: RouteConstants.splashPath,
+        name: 'splash',
+        builder: (context, state) => const SplashPage(),
+      ),
       GoRoute(
         path: RouteConstants.loginPath,
         name: 'login',

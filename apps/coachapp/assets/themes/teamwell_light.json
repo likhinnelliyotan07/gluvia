@@ -1,0 +1,37 @@
+{
+  "name": "teamwell_light",
+  "brightness": "light",
+  "colors": {
+    "primary": "#2E7D46",
+    "onPrimary": "#FFFFFF",
+    "primaryContainer": "#D1EFC3",
+    "onPrimaryContainer": "#12381E",
+    "secondary": "#4CA665",
+    "onSecondary": "#FFFFFF",
+    "background": "#EBF8E0",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#D7F0C7",
+    "textPrimary": "#1B3224",
+    "textSecondary": "#3D5847",
+    "outline": "#B6DCB1",
+    "success": "#2E7D46",
+    "warning": "#E5A91A",
+    "danger": "#C62828",
+    "info": "#2C7A47"
+  },
+  "splash": {
+    "backgroundTop": "#EBF8E0",
+    "backgroundBottom": "#D2EFC0",
+    "blobColor1": "#C6E9B5",
+    "blobColor2": "#DFF4D2",
+    "plusSymbolColor": "#B8E0A8",
+    "showMedicalPlus": false,
+    "logoPrimary": "#2C7A47",
+    "logoSecondary": "#489C62",
+    "titleColor": "#1C5B33",
+    "taglineColor": "#1B3224",
+    "descriptionColor": "#273F30",
+    "buttonBackground": "#2E7D46",
+    "buttonForeground": "#FFFFFF"
+  }
+}

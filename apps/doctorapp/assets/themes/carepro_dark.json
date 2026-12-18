@@ -1,0 +1,37 @@
+{
+  "name": "carepro_dark",
+  "brightness": "dark",
+  "colors": {
+    "primary": "#75A8F5",
+    "onPrimary": "#091C3B",
+    "primaryContainer": "#193B73",
+    "onPrimaryContainer": "#D2E6FF",
+    "secondary": "#5B96EB",
+    "onSecondary": "#081A36",
+    "background": "#0E1726",
+    "surface": "#152136",
+    "surfaceAlt": "#1C2C47",
+    "textPrimary": "#EAF2FF",
+    "textSecondary": "#B3C7E6",
+    "outline": "#354B6E",
+    "success": "#66BB6A",
+    "warning": "#FBC02D",
+    "danger": "#EF5350",
+    "info": "#75A8F5"
+  },
+  "splash": {
+    "backgroundTop": "#0E1726",
+    "backgroundBottom": "#162640",
+    "blobColor1": "#1D3152",
+    "blobColor2": "#172742",
+    "plusSymbolColor": "#27416B",
+    "showMedicalPlus": true,
+    "logoPrimary": "#75A8F5",
+    "logoSecondary": "#A8C9FA",
+    "titleColor": "#9BC2FC",
+    "taglineColor": "#EAF2FF",
+    "descriptionColor": "#C4D6F0",
+    "buttonBackground": "#2C5EB0",
+    "buttonForeground": "#FFFFFF"
+  }
+}

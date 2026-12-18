@@ -23,6 +23,8 @@ export 'src/loaders/gl_loader.dart';
 export 'src/navigation/gl_nav_destination.dart';
 export 'src/navigation/gl_navigation_bar.dart';
 export 'src/navigation/gl_navigation_rail.dart';
+export 'src/splash/gl_splash_painters.dart';
+export 'src/splash/gl_splash_screen.dart';
 export 'src/tables/gl_data_table.dart';
 export 'src/text_fields/gl_password_field.dart';
 export 'src/text_fields/gl_text_field.dart';
