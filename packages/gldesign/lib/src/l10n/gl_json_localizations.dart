@@ -52,8 +52,7 @@ class GlJsonLocalizations {
     AssetBundle? bundle,
   }) async {
     final effectiveBundle = bundle ?? rootBundle;
-    final normalizedDir =
-        directory.endsWith('/') ? directory : '$directory/';
+    final normalizedDir = directory.endsWith('/') ? directory : '$directory/';
     final fallbackMap = await _loadJsonMap(
       '${normalizedDir}en.json',
       effectiveBundle,

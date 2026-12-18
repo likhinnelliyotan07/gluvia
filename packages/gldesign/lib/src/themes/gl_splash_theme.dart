@@ -146,8 +146,7 @@ class GlSplashThemeExtension extends ThemeExtension<GlSplashThemeExtension> {
       plusSymbolColor: Color.lerp(plusSymbolColor, other.plusSymbolColor, t) ??
           plusSymbolColor,
       showMedicalPlus: t < 0.5 ? showMedicalPlus : other.showMedicalPlus,
-      logoPrimary:
-          Color.lerp(logoPrimary, other.logoPrimary, t) ?? logoPrimary,
+      logoPrimary: Color.lerp(logoPrimary, other.logoPrimary, t) ?? logoPrimary,
       logoSecondary:
           Color.lerp(logoSecondary, other.logoSecondary, t) ?? logoSecondary,
       titleColor: Color.lerp(titleColor, other.titleColor, t) ?? titleColor,

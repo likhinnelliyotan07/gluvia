@@ -61,8 +61,8 @@ class GlJsonThemeLoader {
       brightness: brightness,
       primary: _parseColor(colors['primary']) ?? baseScheme.primary,
       onPrimary: _parseColor(colors['onPrimary']) ?? baseScheme.onPrimary,
-      primaryContainer:
-          _parseColor(colors['primaryContainer']) ?? baseScheme.primaryContainer,
+      primaryContainer: _parseColor(colors['primaryContainer']) ??
+          baseScheme.primaryContainer,
       onPrimaryContainer: _parseColor(colors['onPrimaryContainer']) ??
           baseScheme.onPrimaryContainer,
       secondary: _parseColor(colors['secondary']) ?? baseScheme.secondary,
@@ -102,9 +102,8 @@ class GlJsonThemeLoader {
       brightness: brightness,
       colorScheme: scheme,
       scaffoldBackgroundColor: scaffoldBg,
-      textTheme: isDark
-          ? GlTypography.darkTextTheme()
-          : GlTypography.lightTextTheme(),
+      textTheme:
+          isDark ? GlTypography.darkTextTheme() : GlTypography.lightTextTheme(),
       appBarTheme: GlComponentThemes.appBarTheme(scheme),
       inputDecorationTheme: GlInputStyles.theme(scheme),
       elevatedButtonTheme: GlComponentThemes.elevatedButtonTheme(scheme),
@@ -127,17 +126,15 @@ class GlJsonThemeLoader {
     GlSplashThemeExtension splashTheme = GlSplashThemeExtension.defaults,
   }) {
     final isDark = brightness == Brightness.dark;
-    final scheme =
-        isDark ? GlDarkTheme.colorScheme : GlLightTheme.colorScheme;
+    final scheme = isDark ? GlDarkTheme.colorScheme : GlLightTheme.colorScheme;
     return ThemeData(
       brightness: brightness,
       colorScheme: scheme,
       scaffoldBackgroundColor: isDark
           ? GlDarkTheme.scaffoldBackground
           : GlLightTheme.scaffoldBackground,
-      textTheme: isDark
-          ? GlTypography.darkTextTheme()
-          : GlTypography.lightTextTheme(),
+      textTheme:
+          isDark ? GlTypography.darkTextTheme() : GlTypography.lightTextTheme(),
       appBarTheme: GlComponentThemes.appBarTheme(scheme),
       inputDecorationTheme: GlInputStyles.theme(scheme),
       elevatedButtonTheme: GlComponentThemes.elevatedButtonTheme(scheme),
