@@ -9,7 +9,20 @@ analyzer:
   language:
     strict-casts: true
     strict-raw-types: true
+  errors:
+    unused_import: error
+    dead_code: warning
 
 linter:
   rules:
     - always_declare_return_types
+    - avoid_dynamic_calls
+    - avoid_print
+    - cancel_subscriptions
+    - close_sinks
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_final_locals
+    - sort_child_properties_last
+    - unawaited_futures
+    - use_super_parameters
