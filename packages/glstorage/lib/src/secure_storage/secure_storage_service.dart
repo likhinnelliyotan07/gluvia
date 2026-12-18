@@ -1,3 +1,5 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
 /// Contract for storing small sensitive values (e.g. session tokens).
 abstract class SecureStorageService {
   /// Reads a previously stored value.
@@ -13,9 +15,7 @@ abstract class SecureStorageService {
   Future<void> clear();
 }
 
-/// In-memory placeholder until platform secure storage is integrated.
-///
-/// TODO(storage): replace with a Keychain/Keystore backed implementation.
+/// In-memory placeholder used by tests and platforms without a keystore.
 class InMemorySecureStorageService implements SecureStorageService {
   final Map<String, String> _values = <String, String>{};
 
@@ -30,4 +30,30 @@ class InMemorySecureStorageService implements SecureStorageService {
 
   @override
   Future<void> clear() async => _values.clear();
+}
+
+/// Keychain/Keystore-backed implementation via `flutter_secure_storage`.
+class FlutterSecureStorageSecureStorageService implements SecureStorageService {
+  /// Creates the service, optionally wrapping an injected instance.
+  FlutterSecureStorageSecureStorageService({FlutterSecureStorage? storage})
+      : _storage = storage ?? FlutterSecureStorage(aOptions: _androidOptions);
+
+  static const AndroidOptions _androidOptions = AndroidOptions(
+    encryptedSharedPreferences: true,
+  );
+
+  final FlutterSecureStorage _storage;
+
+  @override
+  Future<String?> read(String key) => _storage.read(key: key);
+
+  @override
+  Future<void> write(String key, String value) =>
+      _storage.write(key: key, value: value);
+
+  @override
+  Future<void> delete(String key) => _storage.delete(key: key);
+
+  @override
+  Future<void> clear() => _storage.deleteAll();
 }

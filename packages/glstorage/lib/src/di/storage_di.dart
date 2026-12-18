@@ -9,7 +9,7 @@ import '../secure_storage/secure_storage_service.dart';
 void registerGlStorageDependencies(GetIt getIt) {
   getIt
     ..registerLazySingleton<SecureStorageService>(
-      InMemorySecureStorageService.new,
+      FlutterSecureStorageSecureStorageService.new,
     )
     ..registerLazySingleton<LocalStorageService>(
       InMemoryLocalStorageService.new,

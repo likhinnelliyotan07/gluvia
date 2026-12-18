@@ -92,16 +92,29 @@ workspace keeps all packages on a single shared resolution.
 
 ## Environment configuration
 
-Applications read configuration through `--dart-define` (never hardcoded):
+Each app reads credentials from a `.env` file bundled as an asset
+(`flutter_dotenv`) and caches the resolved values in platform secure
+storage (`flutter_secure_storage` — Keychain/Keystore). Precedence:
+
+1. `--dart-define` overrides (CI/production),
+2. the app's bundled `.env` file (local development),
+3. values cached in secure storage from a previous launch.
 
 ```bash
+# Local setup: copy the committed template next to the app you run.
+cp apps/patientapp/.env.example apps/patientapp/.env
+
+# Optional overrides (win over .env):
 flutter run \
   --dart-define=GLUVIA_ENV=dev \
   --dart-define=GLUVIA_SUPABASE_URL=... \
   --dart-define=GLUVIA_SUPABASE_ANON_KEY=...
 ```
 
-See `docs/security/security_guidelines.md` for secret-handling rules.
+`.env` files are gitignored; `.env.example` is the committed template. The
+Supabase auth session persists in secure storage via
+`SecureSupabaseLocalStorage`. See `docs/security/security_guidelines.md`
+for secret-handling rules.
 
 ## Conventions (enforced via analysis and review)
 

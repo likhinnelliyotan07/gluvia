@@ -6,10 +6,11 @@ Supabase backend integration: environment-injected configuration, client lifecyc
 
 - `glcore`
 - `glconstants`
+- `glstorage`
 - `get_it`
 - `supabase_flutter`
 
 Dependency direction: this package must never depend on applications or feature packages.
 
-All implementations are scaffolding placeholders with `TODO` markers; no production business logic is included.
+Configuration is injected per environment (`.env` file or `--dart-define`); when a `SecureStorageService` is passed at registration the Supabase auth session persists in platform secure storage (Keychain/Keystore) via `SecureSupabaseLocalStorage`.
 

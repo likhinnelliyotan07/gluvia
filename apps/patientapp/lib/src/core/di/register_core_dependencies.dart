@@ -20,6 +20,7 @@ Future<void> registerCoreDependencies(AppConfig config) async {
       url: config.supabaseUrl,
       anonKey: config.supabaseAnonKey,
     ),
+    secureStorage: getIt<SecureStorageService>(),
   );
   getIt.registerLazySingleton<NetworkInfo>(NetworkInfoImpl.new);
   registerGlAuthDependencies(getIt);

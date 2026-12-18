@@ -1,9 +1,10 @@
 /// Storage layer for Gluvia: secure storage, local documents, cache and
 /// user preferences.
 ///
-/// Contracts plus in-memory placeholder implementations; platform backends
-/// (flutter_secure_storage, shared_preferences, hive) are wired later via
-/// the same interfaces.
+/// Secure storage is backed by `flutter_secure_storage`
+/// (Keychain/Keystore); local storage, cache and preferences still use
+/// in-memory placeholders to be replaced by platform backends via the
+/// same interfaces.
 library;
 
 export 'src/secure_storage/secure_storage_service.dart';
