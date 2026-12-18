@@ -58,46 +58,80 @@ gluvia/
 - **Flutter SDK** (includes Dart >= 3.6; tested on Flutter 3.47+ / Dart 3.13+)
 - **Melos** (`dart pub global activate melos`)
 
-### 1. Install Flutter
+### 1. Install Flutter (macOS, Windows, Linux)
+
+- **macOS:**
+  ```bash
+  brew install --cask flutter
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  winget install --id Google.Flutter -e
+  ```
+  *(Or download the SDK zip from [docs.flutter.dev/get-started/install/windows](https://docs.flutter.dev/get-started/install/windows) and add `C:\src\flutter\bin` to User `Path`.)*
+- **Linux (Ubuntu/Debian):**
+  ```bash
+  sudo snap install flutter --classic
+  ```
+  *(Or extract the Flutter tar.xz from [docs.flutter.dev/get-started/install/linux](https://docs.flutter.dev/get-started/install/linux) and add `flutter/bin` to `PATH`.)*
+
+Verify installation on any OS:
 
 ```bash
-# macOS (Homebrew)
-brew install --cask flutter
-
-# Verify installation and check platform tools (Xcode, Android Studio, Chrome)
 flutter doctor
 ```
 
-> On Linux/Windows, follow the official [Flutter installation guide](https://docs.flutter.dev/get-started/install) and ensure `flutter` and `dart` are on your `PATH`.
-
 ### 2. Add Dart Pub Cache to PATH (for `melos`)
 
-Add the following to `~/.zshrc` (or `~/.bashrc`) and reload your shell:
+- **macOS / Linux (`~/.zshrc` or `~/.bashrc`):**
+  ```bash
+  export PATH="$PATH:$HOME/.pub-cache/bin"
+  source ~/.zshrc   # or: source ~/.bashrc
+  ```
+- **Windows (PowerShell):**
+  Add `%LOCALAPPDATA%\Pub\Cache\bin` to your User `Path` environment variable, then restart your terminal.
 
-```bash
-export PATH="$PATH:$HOME/.pub-cache/bin"
-source ~/.zshrc
-```
+### 3. Device & Platform Setup (Web, Android, iOS, Desktop)
 
-### 3. Additional Platform Setup (Optional, for iOS / Android)
+- **Web (macOS, Windows, Linux):**
+  - Install Google Chrome (or Edge on Windows) and verify with `flutter devices`.
+- **Android (macOS, Windows, Linux):**
+  - Install Android Studio + Android SDK & Command-line Tools.
+  - Accept licenses and verify emulators/devices:
+    ```bash
+    flutter doctor --android-licenses
+    flutter emulators
+    ```
+- **iOS (macOS only):**
+  ```bash
+  sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+  sudo xcodebuild -runFirstLaunch
+  cd apps/patientapp/ios && pod install   # repeat for doctorapp / coachapp if needed
+  open -a Simulator
+  ```
+- **Desktop (optional):**
+  - **macOS:** Xcode (already covered above).
+  - **Windows:** Visual Studio with *Desktop development with C++* workload.
+  - **Linux:** `sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev`
 
-```bash
-# iOS (macOS only, first-time setup)
-sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
-sudo xcodebuild -runFirstLaunch
-cd apps/patientapp/ios && pod install   # repeat for doctorapp / coachapp if needed
+### 4. One-Command Monorepo + `.env` Setup
 
-# Android (first-time license acceptance)
-flutter doctor --android-licenses
-```
-
-## Getting started (One-Command Monorepo Setup)
-
-From the repository root:
+From the repository root (**macOS / Linux / Git Bash on Windows**):
 
 ```bash
 chmod +x scripts/monorepo.sh scripts/bootstrap.sh scripts/check.sh scripts/run_app.sh
 ./scripts/monorepo.sh setup
+```
+
+*(On Windows PowerShell without Git Bash, run manually:)*
+
+```powershell
+dart pub global activate melos
+copy apps\patientapp\.env.example apps\patientapp\.env
+copy apps\doctorapp\.env.example apps\doctorapp\.env
+copy apps\coachapp\.env.example apps\coachapp\.env
+flutter pub get
+melos run gen:l10n
 ```
 
 `./scripts/monorepo.sh setup` automatically:
