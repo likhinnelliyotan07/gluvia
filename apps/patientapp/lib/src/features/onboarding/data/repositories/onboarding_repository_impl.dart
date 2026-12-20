@@ -1,7 +1,8 @@
 import 'package:glcore/glcore.dart';
 import 'package:glnetwork/glnetwork.dart';
 
-import '../../domain/entities/onboarding_step.dart';
+import '../../domain/entities/onboarding_options.dart';
+import '../../domain/entities/patient_onboarding_data.dart';
 import '../../domain/repositories/onboarding_repository.dart';
 import '../datasources/onboarding_remote_datasource.dart';
 
@@ -14,17 +15,20 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
   final OnboardingRemoteDatasource _remote;
 
   @override
-  Future<List<OnboardingStep>> getOnboardingSteps() async {
+  Future<OnboardingOptions> getOnboardingOptions() async {
     try {
-      final models = await _remote.fetchOnboardingSteps();
-      return models.map((model) => model.toEntity()).toList();
+      return await _remote.fetchOptions();
     } on NetworkException catch (error) {
       throw NetworkFailure(message: error.message, code: error.code);
     }
   }
 
   @override
-  Future<void> completeOnboardingStep(OnboardingStep onboardingStep) async {
-    // TODO(data): persist through the remote backend.
+  Future<void> submitOnboarding(PatientOnboardingData data) async {
+    try {
+      await _remote.persist(data);
+    } on NetworkException catch (error) {
+      throw NetworkFailure(message: error.message, code: error.code);
+    }
   }
 }

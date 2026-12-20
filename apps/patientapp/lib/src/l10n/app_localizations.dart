@@ -435,6 +435,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications'**
   String get featureNotificationsTitle;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingStepPersonalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal details'**
+  String get onboardingStepPersonalTitle;
+
+  /// No description provided for @onboardingStepPersonalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about yourself.'**
+  String get onboardingStepPersonalSubtitle;
+
+  /// No description provided for @onboardingStepMedicalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical information'**
+  String get onboardingStepMedicalTitle;
+
+  /// No description provided for @onboardingStepMedicalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies and medical conditions.'**
+  String get onboardingStepMedicalSubtitle;
+
+  /// No description provided for @onboardingStepDietTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Diet preferences'**
+  String get onboardingStepDietTitle;
+
+  /// No description provided for @onboardingStepDietSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you prefer to eat?'**
+  String get onboardingStepDietSubtitle;
+
+  /// No description provided for @onboardingDateOfBirthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get onboardingDateOfBirthLabel;
+
+  /// No description provided for @onboardingDateOfBirthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'YYYY-MM-DD'**
+  String get onboardingDateOfBirthHint;
+
+  /// No description provided for @onboardingGenderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get onboardingGenderLabel;
+
+  /// No description provided for @onboardingGenderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get onboardingGenderMale;
+
+  /// No description provided for @onboardingGenderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get onboardingGenderFemale;
+
+  /// No description provided for @onboardingGenderOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get onboardingGenderOther;
+
+  /// No description provided for @onboardingGenderPreferNotToSay.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get onboardingGenderPreferNotToSay;
+
+  /// No description provided for @onboardingPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get onboardingPhoneLabel;
+
+  /// No description provided for @onboardingEmergencyContactNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contact name'**
+  String get onboardingEmergencyContactNameLabel;
+
+  /// No description provided for @onboardingEmergencyContactPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contact phone'**
+  String get onboardingEmergencyContactPhoneLabel;
+
+  /// No description provided for @onboardingHeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (cm)'**
+  String get onboardingHeightLabel;
+
+  /// No description provided for @onboardingWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get onboardingWeightLabel;
+
+  /// No description provided for @onboardingBloodGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood group'**
+  String get onboardingBloodGroupLabel;
+
+  /// No description provided for @onboardingAllergiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies'**
+  String get onboardingAllergiesTitle;
+
+  /// No description provided for @onboardingAllergenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergen'**
+  String get onboardingAllergenLabel;
+
+  /// No description provided for @onboardingAllergySeverityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity'**
+  String get onboardingAllergySeverityLabel;
+
+  /// No description provided for @onboardingSeverityNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get onboardingSeverityNone;
+
+  /// No description provided for @onboardingSeverityMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get onboardingSeverityMild;
+
+  /// No description provided for @onboardingSeverityModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get onboardingSeverityModerate;
+
+  /// No description provided for @onboardingSeveritySevere.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe'**
+  String get onboardingSeveritySevere;
+
+  /// No description provided for @onboardingAddAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add allergy'**
+  String get onboardingAddAllergy;
+
+  /// No description provided for @onboardingMedicalConditionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical conditions'**
+  String get onboardingMedicalConditionsTitle;
+
+  /// No description provided for @onboardingConditionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get onboardingConditionLabel;
+
+  /// No description provided for @onboardingConditionStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get onboardingConditionStatusLabel;
+
+  /// No description provided for @onboardingStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get onboardingStatusActive;
+
+  /// No description provided for @onboardingStatusManaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Managed'**
+  String get onboardingStatusManaged;
+
+  /// No description provided for @onboardingStatusResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get onboardingStatusResolved;
+
+  /// No description provided for @onboardingDiagnosedDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosed date'**
+  String get onboardingDiagnosedDateLabel;
+
+  /// No description provided for @onboardingAddCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Add condition'**
+  String get onboardingAddCondition;
+
+  /// No description provided for @onboardingDietTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Diet type'**
+  String get onboardingDietTypeLabel;
+
+  /// No description provided for @onboardingDietVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get onboardingDietVegetarian;
+
+  /// No description provided for @onboardingDietNonVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-vegetarian'**
+  String get onboardingDietNonVegetarian;
+
+  /// No description provided for @onboardingDietVegan.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegan'**
+  String get onboardingDietVegan;
+
+  /// No description provided for @onboardingDietEggetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggetarian'**
+  String get onboardingDietEggetarian;
+
+  /// No description provided for @onboardingDietJain.
+  ///
+  /// In en, this message translates to:
+  /// **'Jain'**
+  String get onboardingDietJain;
+
+  /// No description provided for @onboardingDietKeto.
+  ///
+  /// In en, this message translates to:
+  /// **'Keto'**
+  String get onboardingDietKeto;
+
+  /// No description provided for @onboardingDietOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get onboardingDietOther;
+
+  /// No description provided for @onboardingDietNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get onboardingDietNotesLabel;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingSubmit;
+
+  /// No description provided for @onboardingInvalidDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the date as YYYY-MM-DD.'**
+  String get onboardingInvalidDate;
+
+  /// No description provided for @onboardingInvalidHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid height.'**
+  String get onboardingInvalidHeight;
+
+  /// No description provided for @onboardingInvalidWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid weight.'**
+  String get onboardingInvalidWeight;
 }
 
 class _AppLocalizationsDelegate

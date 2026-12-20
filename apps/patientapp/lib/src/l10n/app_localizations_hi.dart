@@ -179,4 +179,157 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get featureNotificationsTitle => 'Notifications';
+
+  @override
+  String get onboardingTitle => 'अपनी प्रोफ़ाइल पूरी करें';
+
+  @override
+  String get onboardingStepPersonalTitle => 'व्यक्तिगत विवरण';
+
+  @override
+  String get onboardingStepPersonalSubtitle => 'हमें अपने बारे में बताएं।';
+
+  @override
+  String get onboardingStepMedicalTitle => 'मेडिकल जानकारी';
+
+  @override
+  String get onboardingStepMedicalSubtitle => 'एलर्जी और मेडिकल स्थितियाँ।';
+
+  @override
+  String get onboardingStepDietTitle => 'आहार प्राथमिकताएँ';
+
+  @override
+  String get onboardingStepDietSubtitle => 'आप कैसे खाना पसंद करते हैं?';
+
+  @override
+  String get onboardingDateOfBirthLabel => 'जन्म तिथि';
+
+  @override
+  String get onboardingDateOfBirthHint => 'YYYY-MM-DD';
+
+  @override
+  String get onboardingGenderLabel => 'लिंग';
+
+  @override
+  String get onboardingGenderMale => 'पुरुष';
+
+  @override
+  String get onboardingGenderFemale => 'महिला';
+
+  @override
+  String get onboardingGenderOther => 'अन्य';
+
+  @override
+  String get onboardingGenderPreferNotToSay => 'बताना नहीं चाहते';
+
+  @override
+  String get onboardingPhoneLabel => 'फ़ोन नंबर';
+
+  @override
+  String get onboardingEmergencyContactNameLabel => 'आपातकालीन संपर्क का नाम';
+
+  @override
+  String get onboardingEmergencyContactPhoneLabel => 'आपातकालीन संपर्क फ़ोन';
+
+  @override
+  String get onboardingHeightLabel => 'ऊँचाई (सेमी)';
+
+  @override
+  String get onboardingWeightLabel => 'वज़न (किग्रा)';
+
+  @override
+  String get onboardingBloodGroupLabel => 'ब्लड ग्रुप';
+
+  @override
+  String get onboardingAllergiesTitle => 'एलर्जी';
+
+  @override
+  String get onboardingAllergenLabel => 'एलर्जेन';
+
+  @override
+  String get onboardingAllergySeverityLabel => 'गंभीरता';
+
+  @override
+  String get onboardingSeverityNone => 'कोई नहीं';
+
+  @override
+  String get onboardingSeverityMild => 'हल्की';
+
+  @override
+  String get onboardingSeverityModerate => 'मध्यम';
+
+  @override
+  String get onboardingSeveritySevere => 'गंभीर';
+
+  @override
+  String get onboardingAddAllergy => 'एलर्जी जोड़ें';
+
+  @override
+  String get onboardingMedicalConditionsTitle => 'मेडिकल स्थितियाँ';
+
+  @override
+  String get onboardingConditionLabel => 'बीमारी';
+
+  @override
+  String get onboardingConditionStatusLabel => 'स्थिति';
+
+  @override
+  String get onboardingStatusActive => 'सक्रिय';
+
+  @override
+  String get onboardingStatusManaged => 'प्रबंधित';
+
+  @override
+  String get onboardingStatusResolved => 'ठीक हुई';
+
+  @override
+  String get onboardingDiagnosedDateLabel => 'निदान तिथि';
+
+  @override
+  String get onboardingAddCondition => 'स्थिति जोड़ें';
+
+  @override
+  String get onboardingDietTypeLabel => 'आहार प्रकार';
+
+  @override
+  String get onboardingDietVegetarian => 'शाकाहारी';
+
+  @override
+  String get onboardingDietNonVegetarian => 'मांसाहारी';
+
+  @override
+  String get onboardingDietVegan => 'वीगन';
+
+  @override
+  String get onboardingDietEggetarian => 'अंडाहारी';
+
+  @override
+  String get onboardingDietJain => 'जैन';
+
+  @override
+  String get onboardingDietKeto => 'कीटो';
+
+  @override
+  String get onboardingDietOther => 'अन्य';
+
+  @override
+  String get onboardingDietNotesLabel => 'नोट्स';
+
+  @override
+  String get onboardingBack => 'वापस';
+
+  @override
+  String get onboardingNext => 'आगे';
+
+  @override
+  String get onboardingSubmit => 'शुरू करें';
+
+  @override
+  String get onboardingInvalidDate => 'तिथि YYYY-MM-DD प्रारूप में दर्ज करें।';
+
+  @override
+  String get onboardingInvalidHeight => 'मान्य ऊँचाई दर्ज करें।';
+
+  @override
+  String get onboardingInvalidWeight => 'मान्य वज़न दर्ज करें।';
 }

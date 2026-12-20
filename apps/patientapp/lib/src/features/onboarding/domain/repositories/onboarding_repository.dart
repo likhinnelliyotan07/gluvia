@@ -1,10 +1,11 @@
-import '../entities/onboarding_step.dart';
+import '../entities/onboarding_options.dart';
+import '../entities/patient_onboarding_data.dart';
 
 /// Contract for the onboarding repository.
 abstract class OnboardingRepository {
-  /// Loads the available OnboardingSteps.
-  Future<List<OnboardingStep>> getOnboardingSteps();
+  /// Loads the option catalogs (allergens, conditions, diet types).
+  Future<OnboardingOptions> getOnboardingOptions();
 
-  /// CompleteOnboardingStep.
-  Future<void> completeOnboardingStep(OnboardingStep onboardingStep);
+  /// Submits the collected onboarding [data].
+  Future<void> submitOnboarding(PatientOnboardingData data);
 }

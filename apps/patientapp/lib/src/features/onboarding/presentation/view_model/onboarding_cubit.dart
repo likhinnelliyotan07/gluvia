@@ -1,25 +1,45 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glcore/glcore.dart';
 
-import '../../domain/entities/onboarding_step.dart';
-import '../../domain/repositories/onboarding_repository.dart';
+import '../../domain/entities/allergy.dart';
+import '../../domain/entities/diet_preference.dart';
+import '../../domain/entities/medical_condition.dart';
+import '../../domain/entities/onboarding_options.dart';
+import '../../domain/entities/patient_onboarding_data.dart';
+import '../../domain/entities/patient_profile_details.dart';
+import '../../domain/usecases/get_onboarding_options.dart';
+import '../../domain/usecases/submit_onboarding.dart';
 import 'onboarding_state.dart';
 
-/// View model for the onboarding feature.
+/// View model for the 3-step patient onboarding flow.
+///
+/// The view pushes selections/fields here and renders state; catalog
+/// loading, parsing and submission rules live here and the domain layer.
 class OnboardingCubit extends Cubit<OnboardingState> {
   /// Creates the cubit.
-  OnboardingCubit({required OnboardingRepository repository})
-      : _repository = repository,
+  OnboardingCubit({
+    required GetOnboardingOptions getOnboardingOptions,
+    required SubmitOnboarding submitOnboarding,
+  })  : _getOnboardingOptions = getOnboardingOptions,
+        _submitOnboarding = submitOnboarding,
         super(const OnboardingState());
 
-  final OnboardingRepository _repository;
+  final GetOnboardingOptions _getOnboardingOptions;
+  final SubmitOnboarding _submitOnboarding;
 
-  /// Loads the available OnboardingSteps.
-  Future<void> load() async {
-    emit(state.copyWith(status: OnboardingStatus.loading));
+  /// Loads the allergen, condition and diet type catalogs.
+  Future<void> loadOptions() async {
+    emit(
+      state.copyWith(
+        status: OnboardingStatus.loading,
+        errorMessage: null,
+      ),
+    );
     try {
-      final items = await _repository.getOnboardingSteps();
-      emit(state.copyWith(status: OnboardingStatus.success, items: items));
+      final options = await _getOnboardingOptions(const NoParams());
+      emit(
+        state.copyWith(status: OnboardingStatus.success, options: options),
+      );
     } on Failure catch (error) {
       emit(
         state.copyWith(
@@ -27,12 +47,252 @@ class OnboardingCubit extends Cubit<OnboardingState> {
           errorMessage: error.message,
         ),
       );
+    } catch (error) {
+      emit(
+        state.copyWith(
+          status: OnboardingStatus.failure,
+          errorMessage: error.toString(),
+        ),
+      );
     }
   }
 
-  /// CompleteOnboardingStep.
-  Future<void> completeOnboardingStep(OnboardingStep onboardingStep) async {
-    // TODO(onboarding): emit progress states and reload after mutation.
-    await _repository.completeOnboardingStep(onboardingStep);
+  /// Moves to the next step when possible.
+  void nextStep() {
+    if (state.isLastStep) {
+      return;
+    }
+    emit(
+      state.copyWith(step: state.step + 1, status: OnboardingStatus.success),
+    );
   }
+
+  /// Moves to the previous step when possible.
+  void previousStep() {
+    if (state.isFirstStep) {
+      return;
+    }
+    emit(
+      state.copyWith(step: state.step - 1, status: OnboardingStatus.success),
+    );
+  }
+
+  /// Step 1 bindings.
+  void dateOfBirthChanged(String value) =>
+      emit(state.copyWith(dateOfBirthInput: value));
+  void genderChanged(PatientGender? value) =>
+      emit(state.copyWith(gender: value));
+  void phoneChanged(String value) => emit(state.copyWith(phoneInput: value));
+  void emergencyContactNameChanged(String value) =>
+      emit(state.copyWith(emergencyContactNameInput: value));
+  void emergencyContactPhoneChanged(String value) =>
+      emit(state.copyWith(emergencyContactPhoneInput: value));
+  void heightChanged(String value) => emit(state.copyWith(heightInput: value));
+  void weightChanged(String value) => emit(state.copyWith(weightInput: value));
+  void bloodGroupChanged(String? value) =>
+      emit(state.copyWith(bloodGroup: value));
+
+  /// Step 2 bindings: toggling a catalog option adds/removes the entry.
+  void toggleAllergen(AllergenOption option) {
+    final existing = state.allergies
+        .where((allergy) => allergy.allergen == option.displayName)
+        .toList();
+    if (existing.isEmpty) {
+      emit(
+        state.copyWith(
+          allergies: [
+            ...state.allergies,
+            Allergy(allergen: option.displayName),
+          ],
+        ),
+      );
+      return;
+    }
+    emit(
+      state.copyWith(
+        allergies: state.allergies
+            .where((allergy) => allergy.allergen != option.displayName)
+            .toList(),
+      ),
+    );
+  }
+
+  /// Updates the severity of the allergy at [index].
+  void updateAllergySeverity(int index, AllergySeverity severity) {
+    if (index < 0 || index >= state.allergies.length) {
+      return;
+    }
+    final updated = [...state.allergies];
+    updated[index] = updated[index].copyWith(severity: severity);
+    emit(state.copyWith(allergies: updated));
+  }
+
+  void toggleCondition(ConditionOption option) {
+    final existing = state.medicalConditions
+        .where((condition) => condition.conditionName == option.displayName)
+        .toList();
+    if (existing.isEmpty) {
+      emit(
+        state.copyWith(
+          medicalConditions: [
+            ...state.medicalConditions,
+            MedicalCondition(conditionName: option.displayName),
+          ],
+        ),
+      );
+      return;
+    }
+    emit(
+      state.copyWith(
+        medicalConditions: state.medicalConditions
+            .where((condition) => condition.conditionName != option.displayName)
+            .toList(),
+      ),
+    );
+  }
+
+  /// Updates the status of the condition at [index].
+  void updateConditionStatus(int index, ConditionStatus status) {
+    if (index < 0 || index >= state.medicalConditions.length) {
+      return;
+    }
+    final updated = [...state.medicalConditions];
+    updated[index] = updated[index].copyWith(status: status);
+    emit(state.copyWith(medicalConditions: updated));
+  }
+
+  /// Step 3 bindings: selecting a catalog option sets the diet type key.
+  void selectDietType(DietTypeOption option) =>
+      emit(state.copyWith(dietTypeKey: option.key));
+  void dietNotesChanged(String value) =>
+      emit(state.copyWith(dietNotesInput: value));
+
+  /// Validates the collected input and submits the onboarding data.
+  Future<void> submit() async {
+    final data = _parseOnboardingData();
+    if (data == null) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        status: OnboardingStatus.submitting,
+        validationIssue: null,
+        errorMessage: null,
+      ),
+    );
+    try {
+      await _submitOnboarding(data);
+      emit(
+        state.copyWith(
+          status: OnboardingStatus.success,
+          isSubmitted: true,
+          errorMessage: null,
+          validationIssue: null,
+        ),
+      );
+    } on Failure catch (error) {
+      // Submission failures stay inline; the loaded form is not replaced.
+      emit(
+        state.copyWith(
+          status: OnboardingStatus.success,
+          errorMessage: error.message,
+        ),
+      );
+    } catch (error) {
+      emit(
+        state.copyWith(
+          status: OnboardingStatus.success,
+          errorMessage: error.toString(),
+        ),
+      );
+    }
+  }
+
+  PatientOnboardingData? _parseOnboardingData() {
+    final profile = _parseProfile();
+    if (profile == null) {
+      return null;
+    }
+    final dietTypeKey = state.dietTypeKey;
+    return PatientOnboardingData(
+      profile: profile,
+      allergies: state.allergies,
+      medicalConditions: state.medicalConditions,
+      dietPreference: dietTypeKey == null
+          ? null
+          : DietPreference(
+              dietType: dietTypeKey,
+              notes: _trimOrNull(state.dietNotesInput),
+            ),
+    );
+  }
+
+  PatientProfileDetails? _parseProfile() {
+    final dobInput = state.dateOfBirthInput.trim();
+    final heightInput = state.heightInput.trim();
+    final weightInput = state.weightInput.trim();
+
+    final dob = _parseOptional(
+      dobInput,
+      DateTime.tryParse,
+      OnboardingValidationIssue.invalidDate,
+    );
+    final height = _parseOptional(
+      heightInput,
+      double.tryParse,
+      OnboardingValidationIssue.invalidHeight,
+    );
+    final weight = _parseOptional(
+      weightInput,
+      double.tryParse,
+      OnboardingValidationIssue.invalidWeight,
+    );
+    if (!dob.isValid || !height.isValid || !weight.isValid) {
+      return null;
+    }
+    return PatientProfileDetails(
+      dateOfBirth: dob.value,
+      gender: state.gender,
+      phone: _trimOrNull(state.phoneInput),
+      emergencyContactName: _trimOrNull(state.emergencyContactNameInput),
+      emergencyContactPhone: _trimOrNull(state.emergencyContactPhoneInput),
+      heightCm: height.value,
+      weightKg: weight.value,
+      bloodGroup: state.bloodGroup,
+    );
+  }
+
+  _Parsed<T> _parseOptional<T>(
+    String input,
+    T? Function(String) parser,
+    OnboardingValidationIssue issue,
+  ) {
+    if (input.isEmpty) {
+      return _Parsed<T>.valid(null);
+    }
+    final value = parser(input);
+    if (value == null) {
+      emit(
+        state.copyWith(validationIssue: issue, errorMessage: null),
+      );
+      return _Parsed<T>.invalid();
+    }
+    return _Parsed<T>.valid(value);
+  }
+
+  static String? _trimOrNull(String value) {
+    final trimmed = value.trim();
+    return trimmed.isEmpty ? null : trimmed;
+  }
+}
+
+/// Internal parse outcome holder.
+class _Parsed<T> {
+  const _Parsed._(this.value, this.isValid);
+
+  factory _Parsed.valid(T? value) => _Parsed._(value, true);
+  factory _Parsed.invalid() => _Parsed<T>._(null, false);
+
+  final T? value;
+  final bool isValid;
 }

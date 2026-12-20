@@ -41,7 +41,7 @@ class _SignupFormState extends State<SignupForm> {
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.authenticated) {
-            context.go(RouteConstants.homePath);
+            context.go(RouteConstants.onboardingPath);
           }
         },
         builder: (context, state) {

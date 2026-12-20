@@ -15,6 +15,7 @@ import 'package:patientapp/src/features/food_diary/food_diary.dart';
 import 'package:patientapp/src/features/activity_tracking/activity_tracking.dart';
 import 'package:patientapp/src/features/profile/profile.dart';
 import 'package:patientapp/src/features/settings/settings.dart';
+import 'package:supabase_integration/supabase_integration.dart';
 
 import 'injection_container.dart';
 
@@ -225,17 +226,24 @@ void registerFeatureDependencies() {
   getIt
     ..registerLazySingleton<OnboardingRepository>(
       () => OnboardingRepositoryImpl(
-        remote: const OnboardingRemoteDatasourceImpl(),
+        remote: OnboardingRemoteDatasourceImpl(
+          gateway: SupabaseTableGateway(
+            clientProvider: getIt<SupabaseClientProvider>(),
+          ),
+        ),
       ),
     )
-    ..registerLazySingleton<GetOnboardingSteps>(
-      () => GetOnboardingSteps(getIt<OnboardingRepository>()),
+    ..registerLazySingleton<GetOnboardingOptions>(
+      () => GetOnboardingOptions(getIt<OnboardingRepository>()),
     )
-    ..registerLazySingleton<CompleteOnboardingStep>(
-      () => CompleteOnboardingStep(getIt<OnboardingRepository>()),
+    ..registerLazySingleton<SubmitOnboarding>(
+      () => SubmitOnboarding(getIt<OnboardingRepository>()),
     )
     ..registerFactory<OnboardingCubit>(
-      () => OnboardingCubit(repository: getIt<OnboardingRepository>()),
+      () => OnboardingCubit(
+        getOnboardingOptions: getIt<GetOnboardingOptions>(),
+        submitOnboarding: getIt<SubmitOnboarding>(),
+      ),
     );
 
   // App feature: care_team.

@@ -18,6 +18,8 @@ dependencies:
     path: ../../glconstants
   glcore:
     path: ../../glcore
+  glnetwork:
+    path: ../../glnetwork
   glstorage:
     path: ../../glstorage
   supabase_flutter: ^2.8.0

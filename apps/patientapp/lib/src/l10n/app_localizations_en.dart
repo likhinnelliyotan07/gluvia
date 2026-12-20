@@ -179,4 +179,158 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureNotificationsTitle => 'Notifications';
+
+  @override
+  String get onboardingTitle => 'Complete your profile';
+
+  @override
+  String get onboardingStepPersonalTitle => 'Personal details';
+
+  @override
+  String get onboardingStepPersonalSubtitle => 'Tell us about yourself.';
+
+  @override
+  String get onboardingStepMedicalTitle => 'Medical information';
+
+  @override
+  String get onboardingStepMedicalSubtitle =>
+      'Allergies and medical conditions.';
+
+  @override
+  String get onboardingStepDietTitle => 'Diet preferences';
+
+  @override
+  String get onboardingStepDietSubtitle => 'How do you prefer to eat?';
+
+  @override
+  String get onboardingDateOfBirthLabel => 'Date of birth';
+
+  @override
+  String get onboardingDateOfBirthHint => 'YYYY-MM-DD';
+
+  @override
+  String get onboardingGenderLabel => 'Gender';
+
+  @override
+  String get onboardingGenderMale => 'Male';
+
+  @override
+  String get onboardingGenderFemale => 'Female';
+
+  @override
+  String get onboardingGenderOther => 'Other';
+
+  @override
+  String get onboardingGenderPreferNotToSay => 'Prefer not to say';
+
+  @override
+  String get onboardingPhoneLabel => 'Phone';
+
+  @override
+  String get onboardingEmergencyContactNameLabel => 'Emergency contact name';
+
+  @override
+  String get onboardingEmergencyContactPhoneLabel => 'Emergency contact phone';
+
+  @override
+  String get onboardingHeightLabel => 'Height (cm)';
+
+  @override
+  String get onboardingWeightLabel => 'Weight (kg)';
+
+  @override
+  String get onboardingBloodGroupLabel => 'Blood group';
+
+  @override
+  String get onboardingAllergiesTitle => 'Allergies';
+
+  @override
+  String get onboardingAllergenLabel => 'Allergen';
+
+  @override
+  String get onboardingAllergySeverityLabel => 'Severity';
+
+  @override
+  String get onboardingSeverityNone => 'None';
+
+  @override
+  String get onboardingSeverityMild => 'Mild';
+
+  @override
+  String get onboardingSeverityModerate => 'Moderate';
+
+  @override
+  String get onboardingSeveritySevere => 'Severe';
+
+  @override
+  String get onboardingAddAllergy => 'Add allergy';
+
+  @override
+  String get onboardingMedicalConditionsTitle => 'Medical conditions';
+
+  @override
+  String get onboardingConditionLabel => 'Condition';
+
+  @override
+  String get onboardingConditionStatusLabel => 'Status';
+
+  @override
+  String get onboardingStatusActive => 'Active';
+
+  @override
+  String get onboardingStatusManaged => 'Managed';
+
+  @override
+  String get onboardingStatusResolved => 'Resolved';
+
+  @override
+  String get onboardingDiagnosedDateLabel => 'Diagnosed date';
+
+  @override
+  String get onboardingAddCondition => 'Add condition';
+
+  @override
+  String get onboardingDietTypeLabel => 'Diet type';
+
+  @override
+  String get onboardingDietVegetarian => 'Vegetarian';
+
+  @override
+  String get onboardingDietNonVegetarian => 'Non-vegetarian';
+
+  @override
+  String get onboardingDietVegan => 'Vegan';
+
+  @override
+  String get onboardingDietEggetarian => 'Eggetarian';
+
+  @override
+  String get onboardingDietJain => 'Jain';
+
+  @override
+  String get onboardingDietKeto => 'Keto';
+
+  @override
+  String get onboardingDietOther => 'Other';
+
+  @override
+  String get onboardingDietNotesLabel => 'Notes';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingSubmit => 'Get started';
+
+  @override
+  String get onboardingInvalidDate => 'Enter the date as YYYY-MM-DD.';
+
+  @override
+  String get onboardingInvalidHeight => 'Enter a valid height.';
+
+  @override
+  String get onboardingInvalidWeight => 'Enter a valid weight.';
 }

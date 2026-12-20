@@ -23,6 +23,9 @@ class AuthRouteGuard {
     if (status == AuthStatus.unauthenticated && !isOnPublicPage) {
       return RouteConstants.loginPath;
     }
+    if (status == AuthStatus.authenticated && isOnAuthPage) {
+      return RouteConstants.onboardingPath;
+    }
     if (status == AuthStatus.authenticated && isOnPublicPage) {
       return RouteConstants.homePath;
     }

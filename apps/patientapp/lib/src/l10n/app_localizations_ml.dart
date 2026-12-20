@@ -179,4 +179,160 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get featureNotificationsTitle => 'അറിയിപ്പുകൾ';
+
+  @override
+  String get onboardingTitle => 'നിങ്ങളുടെ പ്രൊഫൈൽ പൂർത്തിയാക്കുക';
+
+  @override
+  String get onboardingStepPersonalTitle => 'വ്യക്തിഗത വിവരങ്ങൾ';
+
+  @override
+  String get onboardingStepPersonalSubtitle => 'നിങ്ങളെക്കുറിച്ച് പറയുക.';
+
+  @override
+  String get onboardingStepMedicalTitle => 'മെഡിക്കൽ വിവരങ്ങൾ';
+
+  @override
+  String get onboardingStepMedicalSubtitle => 'അലർജികളും മെഡിക്കൽ അവസ്ഥകളും.';
+
+  @override
+  String get onboardingStepDietTitle => 'ഭക്ഷണ താൽപ്പര്യങ്ങൾ';
+
+  @override
+  String get onboardingStepDietSubtitle =>
+      'നിങ്ങൾ എങ്ങനെ ഭക്ഷണം കഴിക്കാൻ ഇഷ്ടപ്പെടുന്നു?';
+
+  @override
+  String get onboardingDateOfBirthLabel => 'ജനന തീയതി';
+
+  @override
+  String get onboardingDateOfBirthHint => 'YYYY-MM-DD';
+
+  @override
+  String get onboardingGenderLabel => 'ലിംഗം';
+
+  @override
+  String get onboardingGenderMale => 'പുരുഷൻ';
+
+  @override
+  String get onboardingGenderFemale => 'സ്ത്രീ';
+
+  @override
+  String get onboardingGenderOther => 'മറ്റ്';
+
+  @override
+  String get onboardingGenderPreferNotToSay => 'പറയാൻ ആഗ്രഹിക്കുന്നില്ല';
+
+  @override
+  String get onboardingPhoneLabel => 'ഫോൺ നമ്പർ';
+
+  @override
+  String get onboardingEmergencyContactNameLabel =>
+      'അടിയന്തര ബന്ധപ്പെടേണ്ട വ്യക്തിയുടെ പേര്';
+
+  @override
+  String get onboardingEmergencyContactPhoneLabel =>
+      'അടിയന്തര ബന്ധപ്പെടേണ്ട ഫോൺ നമ്പർ';
+
+  @override
+  String get onboardingHeightLabel => 'ഉയരം (സെമി)';
+
+  @override
+  String get onboardingWeightLabel => 'ഭാരം (കിലോ)';
+
+  @override
+  String get onboardingBloodGroupLabel => 'രക്ത ഗ്രൂപ്പ്';
+
+  @override
+  String get onboardingAllergiesTitle => 'അലർജികൾ';
+
+  @override
+  String get onboardingAllergenLabel => 'അലർജൻ';
+
+  @override
+  String get onboardingAllergySeverityLabel => 'തീവ്രത';
+
+  @override
+  String get onboardingSeverityNone => 'ഇല്ല';
+
+  @override
+  String get onboardingSeverityMild => 'ലഘു';
+
+  @override
+  String get onboardingSeverityModerate => 'മിതമായത്';
+
+  @override
+  String get onboardingSeveritySevere => 'കടുപ്പമേറിയത്';
+
+  @override
+  String get onboardingAddAllergy => 'അലർജി ചേർക്കുക';
+
+  @override
+  String get onboardingMedicalConditionsTitle => 'മെഡിക്കൽ അവസ്ഥകൾ';
+
+  @override
+  String get onboardingConditionLabel => 'അവസ്ഥ';
+
+  @override
+  String get onboardingConditionStatusLabel => 'നില';
+
+  @override
+  String get onboardingStatusActive => 'സജീവം';
+
+  @override
+  String get onboardingStatusManaged => 'നിയന്ത്രണത്തിൽ';
+
+  @override
+  String get onboardingStatusResolved => 'ഭേദമായത്';
+
+  @override
+  String get onboardingDiagnosedDateLabel => 'കണ്ടുപിടിച്ച തീയതി';
+
+  @override
+  String get onboardingAddCondition => 'അവസ്ഥ ചേർക്കുക';
+
+  @override
+  String get onboardingDietTypeLabel => 'ഭക്ഷണ രീതി';
+
+  @override
+  String get onboardingDietVegetarian => 'വെജിറ്റേറിയൻ';
+
+  @override
+  String get onboardingDietNonVegetarian => 'നോൺ-വെജിറ്റേറിയൻ';
+
+  @override
+  String get onboardingDietVegan => 'വീഗൻ';
+
+  @override
+  String get onboardingDietEggetarian => 'എഗ്ഗറ്റേറിയൻ';
+
+  @override
+  String get onboardingDietJain => 'ജൈൻ';
+
+  @override
+  String get onboardingDietKeto => 'കീറ്റോ';
+
+  @override
+  String get onboardingDietOther => 'മറ്റ്';
+
+  @override
+  String get onboardingDietNotesLabel => 'കുറിപ്പുകൾ';
+
+  @override
+  String get onboardingBack => 'മടങ്ങുക';
+
+  @override
+  String get onboardingNext => 'അടുത്തത്';
+
+  @override
+  String get onboardingSubmit => 'ആരംഭിക്കുക';
+
+  @override
+  String get onboardingInvalidDate => 'തീയതി YYYY-MM-DD എന്ന രൂപത്തിൽ നൽകുക.';
+
+  @override
+  String get onboardingInvalidHeight => 'സാധുവായ ഉയരം നൽകുക.';
+
+  @override
+  String get onboardingInvalidWeight => 'സാധുവായ ഭാരം നൽകുക.';
 }
