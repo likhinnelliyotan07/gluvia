@@ -12,7 +12,9 @@ class AuthState extends Equatable {
     this.status = AuthStatus.unknown,
     this.user,
     this.errorMessage,
+    this.isLoading = false,
     this.isSignUpConfirmationPending = false,
+    this.isPasswordResetSent = false,
   });
 
   /// Current authentication status.
@@ -24,10 +26,22 @@ class AuthState extends Equatable {
   /// Failure details, when the last action failed.
   final String? errorMessage;
 
+  /// Whether an auth request is currently in flight.
+  final bool isLoading;
+
   /// Whether a sign-up completed but still awaits email confirmation.
   final bool isSignUpConfirmationPending;
 
+  /// Whether a password reset email was dispatched.
+  final bool isPasswordResetSent;
+
   @override
-  List<Object?> get props =>
-      [status, user, errorMessage, isSignUpConfirmationPending];
+  List<Object?> get props => [
+        status,
+        user,
+        errorMessage,
+        isLoading,
+        isSignUpConfirmationPending,
+        isPasswordResetSent,
+      ];
 }

@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glconstants/glconstants.dart';
 
+import '../domain/entities/auth_user.dart';
 import '../domain/repositories/auth_repository.dart';
 import 'auth_state.dart';
 
@@ -17,7 +19,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   /// Attempts to sign in with [email]/[password].
   Future<void> signIn({required String email, required String password}) async {
-    emit(const AuthState(status: AuthStatus.unknown));
+    emit(const AuthState(status: AuthStatus.unauthenticated, isLoading: true));
     try {
       final user = await _repository.signIn(email: email, password: password);
       if (user == null) {
@@ -51,13 +53,15 @@ class AuthCubit extends Cubit<AuthState> {
     required String email,
     required String password,
     String? displayName,
+    UserRole? role,
   }) async {
-    emit(const AuthState(status: AuthStatus.unknown));
+    emit(const AuthState(status: AuthStatus.unauthenticated, isLoading: true));
     try {
       final user = await _repository.signUp(
         email: email,
         password: password,
         displayName: displayName,
+        role: role,
       );
       if (user == null) {
         emit(
@@ -66,6 +70,67 @@ class AuthCubit extends Cubit<AuthState> {
             isSignUpConfirmationPending: true,
           ),
         );
+      } else {
+        emit(AuthState(status: AuthStatus.authenticated, user: user));
+      }
+    } on GlAuthException catch (error) {
+      emit(
+        AuthState(
+          status: AuthStatus.unauthenticated,
+          errorMessage: error.message,
+        ),
+      );
+    } catch (error) {
+      emit(
+        AuthState(
+          status: AuthStatus.unauthenticated,
+          errorMessage: error.toString(),
+        ),
+      );
+    }
+  }
+
+  /// Signs in using Google OAuth.
+  Future<void> signInWithGoogle() =>
+      _runSocialAuth(_repository.signInWithGoogle);
+
+  /// Signs in using Apple OAuth.
+  Future<void> signInWithApple() => _runSocialAuth(_repository.signInWithApple);
+
+  /// Sends a password reset email to [email].
+  Future<void> resetPassword({required String email}) async {
+    emit(const AuthState(status: AuthStatus.unauthenticated, isLoading: true));
+    try {
+      await _repository.resetPassword(email: email);
+      emit(
+        const AuthState(
+          status: AuthStatus.unauthenticated,
+          isPasswordResetSent: true,
+        ),
+      );
+    } on GlAuthException catch (error) {
+      emit(
+        AuthState(
+          status: AuthStatus.unauthenticated,
+          errorMessage: error.message,
+        ),
+      );
+    } catch (error) {
+      emit(
+        AuthState(
+          status: AuthStatus.unauthenticated,
+          errorMessage: error.toString(),
+        ),
+      );
+    }
+  }
+
+  Future<void> _runSocialAuth(Future<AuthUser?> Function() action) async {
+    emit(const AuthState(status: AuthStatus.unauthenticated, isLoading: true));
+    try {
+      final user = await action();
+      if (user == null) {
+        emit(const AuthState(status: AuthStatus.unauthenticated));
       } else {
         emit(AuthState(status: AuthStatus.authenticated, user: user));
       }

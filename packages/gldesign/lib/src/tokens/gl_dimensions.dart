@@ -45,6 +45,20 @@ class GlDimensions extends ThemeExtension<GlDimensions> {
     this.splashLanguageChipHeight = 30,
     this.splashLanguageChipFontSize = 12,
     this.splashLanguageChipSpacing = 6,
+    this.authHorizontalPadding = 24,
+    this.authTopPadding = 12,
+    this.authBottomPadding = 24,
+    this.authLogoSize = 54,
+    this.authBrandFontSize = 28,
+    this.authTaglineFontSize = 14.5,
+    this.authIllustrationHeight = 172,
+    this.authHeadingFontSize = 24,
+    this.authSubheadingFontSize = 14,
+    this.authFieldHeight = 50,
+    this.authFieldRadius = 14,
+    this.authButtonHeight = 50,
+    this.authSocialButtonHeight = 46,
+    this.authMaxContentWidth = 420,
   });
 
   /// Default dimension values used as fallback when no JSON is loaded.
@@ -86,11 +100,27 @@ class GlDimensions extends ThemeExtension<GlDimensions> {
   final double splashLanguageChipFontSize;
   final double splashLanguageChipSpacing;
 
+  final double authHorizontalPadding;
+  final double authTopPadding;
+  final double authBottomPadding;
+  final double authLogoSize;
+  final double authBrandFontSize;
+  final double authTaglineFontSize;
+  final double authIllustrationHeight;
+  final double authHeadingFontSize;
+  final double authSubheadingFontSize;
+  final double authFieldHeight;
+  final double authFieldRadius;
+  final double authButtonHeight;
+  final double authSocialButtonHeight;
+  final double authMaxContentWidth;
+
   /// Parses [GlDimensions] from a decoded JSON map.
   factory GlDimensions.fromJson(Map<String, dynamic> json) {
     final spacing = _map(json['spacing']);
     final radius = _map(json['radius']);
     final splash = _map(json['splash']);
+    final auth = _map(json['auth']);
     return GlDimensions(
       spacingXs: _num(spacing['xs'], defaults.spacingXs),
       spacingSm: _num(spacing['sm'], defaults.spacingSm),
@@ -169,6 +199,29 @@ class GlDimensions extends ThemeExtension<GlDimensions> {
         splash['languageChipSpacing'],
         defaults.splashLanguageChipSpacing,
       ),
+      authHorizontalPadding:
+          _num(auth['horizontalPadding'], defaults.authHorizontalPadding),
+      authTopPadding: _num(auth['topPadding'], defaults.authTopPadding),
+      authBottomPadding:
+          _num(auth['bottomPadding'], defaults.authBottomPadding),
+      authLogoSize: _num(auth['logoSize'], defaults.authLogoSize),
+      authBrandFontSize:
+          _num(auth['brandFontSize'], defaults.authBrandFontSize),
+      authTaglineFontSize:
+          _num(auth['taglineFontSize'], defaults.authTaglineFontSize),
+      authIllustrationHeight:
+          _num(auth['illustrationHeight'], defaults.authIllustrationHeight),
+      authHeadingFontSize:
+          _num(auth['headingFontSize'], defaults.authHeadingFontSize),
+      authSubheadingFontSize:
+          _num(auth['subheadingFontSize'], defaults.authSubheadingFontSize),
+      authFieldHeight: _num(auth['fieldHeight'], defaults.authFieldHeight),
+      authFieldRadius: _num(auth['fieldRadius'], defaults.authFieldRadius),
+      authButtonHeight: _num(auth['buttonHeight'], defaults.authButtonHeight),
+      authSocialButtonHeight:
+          _num(auth['socialButtonHeight'], defaults.authSocialButtonHeight),
+      authMaxContentWidth:
+          _num(auth['maxContentWidth'], defaults.authMaxContentWidth),
     );
   }
 
@@ -233,6 +286,20 @@ class GlDimensions extends ThemeExtension<GlDimensions> {
     double? splashLanguageChipHeight,
     double? splashLanguageChipFontSize,
     double? splashLanguageChipSpacing,
+    double? authHorizontalPadding,
+    double? authTopPadding,
+    double? authBottomPadding,
+    double? authLogoSize,
+    double? authBrandFontSize,
+    double? authTaglineFontSize,
+    double? authIllustrationHeight,
+    double? authHeadingFontSize,
+    double? authSubheadingFontSize,
+    double? authFieldHeight,
+    double? authFieldRadius,
+    double? authButtonHeight,
+    double? authSocialButtonHeight,
+    double? authMaxContentWidth,
   }) =>
       GlDimensions(
         spacingXs: spacingXs ?? this.spacingXs,
@@ -283,6 +350,24 @@ class GlDimensions extends ThemeExtension<GlDimensions> {
             splashLanguageChipFontSize ?? this.splashLanguageChipFontSize,
         splashLanguageChipSpacing:
             splashLanguageChipSpacing ?? this.splashLanguageChipSpacing,
+        authHorizontalPadding:
+            authHorizontalPadding ?? this.authHorizontalPadding,
+        authTopPadding: authTopPadding ?? this.authTopPadding,
+        authBottomPadding: authBottomPadding ?? this.authBottomPadding,
+        authLogoSize: authLogoSize ?? this.authLogoSize,
+        authBrandFontSize: authBrandFontSize ?? this.authBrandFontSize,
+        authTaglineFontSize: authTaglineFontSize ?? this.authTaglineFontSize,
+        authIllustrationHeight:
+            authIllustrationHeight ?? this.authIllustrationHeight,
+        authHeadingFontSize: authHeadingFontSize ?? this.authHeadingFontSize,
+        authSubheadingFontSize:
+            authSubheadingFontSize ?? this.authSubheadingFontSize,
+        authFieldHeight: authFieldHeight ?? this.authFieldHeight,
+        authFieldRadius: authFieldRadius ?? this.authFieldRadius,
+        authButtonHeight: authButtonHeight ?? this.authButtonHeight,
+        authSocialButtonHeight:
+            authSocialButtonHeight ?? this.authSocialButtonHeight,
+        authMaxContentWidth: authMaxContentWidth ?? this.authMaxContentWidth,
       );
 
   @override
@@ -374,6 +459,27 @@ class GlDimensions extends ThemeExtension<GlDimensions> {
         other.splashLanguageChipSpacing,
         t,
       ),
+      authHorizontalPadding:
+          _lerp(authHorizontalPadding, other.authHorizontalPadding, t),
+      authTopPadding: _lerp(authTopPadding, other.authTopPadding, t),
+      authBottomPadding: _lerp(authBottomPadding, other.authBottomPadding, t),
+      authLogoSize: _lerp(authLogoSize, other.authLogoSize, t),
+      authBrandFontSize: _lerp(authBrandFontSize, other.authBrandFontSize, t),
+      authTaglineFontSize:
+          _lerp(authTaglineFontSize, other.authTaglineFontSize, t),
+      authIllustrationHeight:
+          _lerp(authIllustrationHeight, other.authIllustrationHeight, t),
+      authHeadingFontSize:
+          _lerp(authHeadingFontSize, other.authHeadingFontSize, t),
+      authSubheadingFontSize:
+          _lerp(authSubheadingFontSize, other.authSubheadingFontSize, t),
+      authFieldHeight: _lerp(authFieldHeight, other.authFieldHeight, t),
+      authFieldRadius: _lerp(authFieldRadius, other.authFieldRadius, t),
+      authButtonHeight: _lerp(authButtonHeight, other.authButtonHeight, t),
+      authSocialButtonHeight:
+          _lerp(authSocialButtonHeight, other.authSocialButtonHeight, t),
+      authMaxContentWidth:
+          _lerp(authMaxContentWidth, other.authMaxContentWidth, t),
     );
   }
 

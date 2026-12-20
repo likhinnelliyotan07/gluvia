@@ -6,6 +6,12 @@
 library;
 
 export 'src/app_bars/gl_app_bar.dart';
+export 'src/auth/gl_auth_buttons.dart';
+export 'src/auth/gl_auth_header.dart';
+export 'src/auth/gl_auth_inputs.dart';
+export 'src/auth/gl_auth_screens.dart';
+export 'src/auth/gl_auth_shell.dart';
+export 'src/auth/gl_coach_role_selector.dart';
 export 'src/avatars/gl_avatar.dart';
 export 'src/badges/gl_badge.dart';
 export 'src/bottom_sheets/gl_bottom_sheet.dart';

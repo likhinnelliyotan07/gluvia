@@ -37,5 +37,21 @@
     "languageChipHeight": 30,
     "languageChipFontSize": 12,
     "languageChipSpacing": 6
+  },
+  "auth": {
+    "horizontalPadding": 24,
+    "topPadding": 12,
+    "bottomPadding": 24,
+    "logoSize": 54,
+    "brandFontSize": 28,
+    "taglineFontSize": 14.5,
+    "illustrationHeight": 172,
+    "headingFontSize": 24,
+    "subheadingFontSize": 14,
+    "fieldHeight": 50,
+    "fieldRadius": 14,
+    "buttonHeight": 50,
+    "socialButtonHeight": 46,
+    "maxContentWidth": 420
   }
 }

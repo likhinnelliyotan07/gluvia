@@ -3,6 +3,7 @@ import 'package:glauth/src/domain/entities/auth_user.dart';
 import 'package:glauth/src/domain/repositories/auth_repository.dart';
 import 'package:glauth/src/presentation/auth_cubit.dart';
 import 'package:glauth/src/presentation/auth_state.dart';
+import 'package:glconstants/glconstants.dart';
 
 class _FakeAuthRepository implements AuthRepository {
   @override
@@ -18,9 +19,19 @@ class _FakeAuthRepository implements AuthRepository {
     required String email,
     required String password,
     String? displayName,
+    UserRole? role,
   }) async {
     throw UnsupportedError('TODO: implement in real datasource');
   }
+
+  @override
+  Future<AuthUser?> signInWithGoogle() async => null;
+
+  @override
+  Future<AuthUser?> signInWithApple() async => null;
+
+  @override
+  Future<void> resetPassword({required String email}) async {}
 
   @override
   Future<void> signOut() async {}

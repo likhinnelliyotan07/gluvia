@@ -45,13 +45,15 @@ class SupabaseAuthRemoteDatasource implements AuthRemoteDatasource {
     required String email,
     required String password,
     String? displayName,
+    UserRole? role,
   }) =>
       _guard(() async {
+        final effectiveRole = role ?? _defaultRole;
         final response = await _authClient.signUp(
           email: email,
           password: password,
           data: <String, dynamic>{
-            'role': _defaultRole.wireName,
+            'role': effectiveRole.wireName,
             if (displayName != null && displayName.trim().isNotEmpty)
               'display_name': displayName.trim(),
           },
@@ -62,6 +64,28 @@ class SupabaseAuthRemoteDatasource implements AuthRemoteDatasource {
           // Email confirmation is required before a session exists.
           return null;
         }
+        return _toSessionModel(user, session);
+      });
+
+  @override
+  Future<SessionModel?> signInWithGoogle() =>
+      _signInWithOAuth(OAuthProvider.google);
+
+  @override
+  Future<SessionModel?> signInWithApple() =>
+      _signInWithOAuth(OAuthProvider.apple);
+
+  @override
+  Future<void> resetPassword({required String email}) => _guard(
+        () => _authClient.resetPasswordForEmail(email.trim()),
+      );
+
+  Future<SessionModel?> _signInWithOAuth(OAuthProvider provider) =>
+      _guard(() async {
+        await _authClient.signInWithOAuth(provider);
+        final session = _authClient.currentSession;
+        final user = _authClient.currentUser;
+        if (session == null || user == null) return null;
         return _toSessionModel(user, session);
       });
 

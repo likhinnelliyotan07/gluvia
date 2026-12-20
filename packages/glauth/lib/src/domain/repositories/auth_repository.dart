@@ -1,3 +1,5 @@
+import 'package:glconstants/glconstants.dart';
+
 import '../entities/auth_user.dart';
 
 /// Contract for authentication.
@@ -5,7 +7,7 @@ abstract class AuthRepository {
   /// Signs in with [email]/[password]; returns the user or `null`.
   Future<AuthUser?> signIn({required String email, required String password});
 
-  /// Signs up with [email]/[password] and an optional [displayName].
+  /// Signs up with [email]/[password], optional [displayName], and optional [role].
   ///
   /// Returns the signed-up user when a session is created immediately, or
   /// `null` when the backend requires email confirmation first.
@@ -13,7 +15,17 @@ abstract class AuthRepository {
     required String email,
     required String password,
     String? displayName,
+    UserRole? role,
   });
+
+  /// Initiates Google OAuth sign-in.
+  Future<AuthUser?> signInWithGoogle();
+
+  /// Initiates Apple OAuth sign-in.
+  Future<AuthUser?> signInWithApple();
+
+  /// Sends a password reset email to [email].
+  Future<void> resetPassword({required String email});
 
   /// Signs the current user out.
   Future<void> signOut();

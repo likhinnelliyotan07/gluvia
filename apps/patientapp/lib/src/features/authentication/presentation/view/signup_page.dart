@@ -1,22 +1,45 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glauth/glauth.dart';
+import 'package:glconstants/glconstants.dart';
+import 'package:gldesign/gldesign.dart';
+import 'package:glui/glui.dart';
+import 'package:go_router/go_router.dart';
 
-import '../widgets/signup_form.dart';
+import '../../../../app/app.dart';
+import '../../../../core/di/injection_container.dart';
 
-/// Sign-up page for Gluvia Connect, powered by the shared glauth
-/// feature.
+/// Sign-up page for Gluvia Connect (`MyHealth`).
 class SignupPage extends StatelessWidget {
   /// Creates the page.
   const SignupPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: const SignupForm(),
-        ),
-      ),
+    final authCubit = getIt<AuthCubit>();
+    final l10n = GlJsonLocalizations.of(context);
+
+    return BlocBuilder<AuthCubit, AuthState>(
+      bloc: authCubit,
+      builder: (context, state) {
+        return GlSignupView<UserRole>(
+          brandVariant: GlSplashBrandVariant.patientHeart,
+          illustrationAsset: AssetConstants.authIllustration,
+          isLoading: state.isLoading,
+          errorMessage: state.errorMessage,
+          infoMessage: state.isSignUpConfirmationPending
+              ? l10n.authConfirmPending
+              : null,
+          onLocaleSelected: GluviaConnectApp.localeController.setLocale,
+          onSignUp: (name, email, password, _) => authCubit.signUp(
+            email: email,
+            password: password,
+            displayName: name,
+            role: UserRole.patient,
+          ),
+          onSignInLink: () => context.go(RouteConstants.loginPath),
+        );
+      },
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'package:glconstants/glconstants.dart';
+
 import '../models/session_model.dart';
 
 /// Contract for the remote auth data source.
@@ -14,7 +16,17 @@ abstract class AuthRemoteDatasource {
     required String email,
     required String password,
     String? displayName,
+    UserRole? role,
   });
+
+  /// Initiates Google OAuth sign-in.
+  Future<SessionModel?> signInWithGoogle();
+
+  /// Initiates Apple OAuth sign-in.
+  Future<SessionModel?> signInWithApple();
+
+  /// Sends a password reset email to [email].
+  Future<void> resetPassword({required String email});
 
   /// Restores the remote session, if the backend has a persisted one.
   Future<SessionModel?> restoreSession();
@@ -46,9 +58,31 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     required String email,
     required String password,
     String? displayName,
+    UserRole? role,
   }) async {
     throw UnimplementedError(
       'AuthRemoteDatasourceImpl.signUp is not implemented yet',
+    );
+  }
+
+  @override
+  Future<SessionModel?> signInWithGoogle() async {
+    throw UnimplementedError(
+      'AuthRemoteDatasourceImpl.signInWithGoogle is not implemented yet',
+    );
+  }
+
+  @override
+  Future<SessionModel?> signInWithApple() async {
+    throw UnimplementedError(
+      'AuthRemoteDatasourceImpl.signInWithApple is not implemented yet',
+    );
+  }
+
+  @override
+  Future<void> resetPassword({required String email}) async {
+    throw UnimplementedError(
+      'AuthRemoteDatasourceImpl.resetPassword is not implemented yet',
     );
   }
 

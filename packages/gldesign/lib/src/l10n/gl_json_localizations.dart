@@ -109,6 +109,39 @@ class GlJsonLocalizations {
   String get languageEnglish => translate('languageEnglish');
   String get languageHindi => translate('languageHindi');
   String get languageMalayalam => translate('languageMalayalam');
+  String get languageFullEnglish => translate('languageFullEnglish');
+  String get languageFullHindi => translate('languageFullHindi');
+  String get languageFullMalayalam => translate('languageFullMalayalam');
+
+  /// Auth (login / signup) strings.
+  String get authBrandPrefix => translate('authBrandPrefix');
+  String get authBrandSuffix => translate('authBrandSuffix');
+  String get authTagline => translate('authTagline');
+  String get authWelcomeTitle => translate('authWelcomeTitle');
+  String get authWelcomeSubtitle => translate('authWelcomeSubtitle');
+  String get authEmailHint => translate('authEmailHint');
+  String get authPasswordHint => translate('authPasswordHint');
+  String get authFullNameHint => translate('authFullNameHint');
+  String get authRememberMe => translate('authRememberMe');
+  String get authForgotPassword => translate('authForgotPassword');
+  String get authSignInButton => translate('authSignInButton');
+  String get authOrDivider => translate('authOrDivider');
+  String get authContinueGoogle => translate('authContinueGoogle');
+  String get authContinueApple => translate('authContinueApple');
+  String get authNoAccountPrompt => translate('authNoAccountPrompt');
+  String get authNoAccountAction => translate('authNoAccountAction');
+  String get authCreateTitle => translate('authCreateTitle');
+  String get authCreateSubtitle => translate('authCreateSubtitle');
+  String get authCreateButton => translate('authCreateButton');
+  String get authHaveAccountPrompt => translate('authHaveAccountPrompt');
+  String get authSignInLink => translate('authSignInLink');
+  String get authRoleLabel => translate('authRoleLabel');
+  String get authRoleHealthCoach => translate('authRoleHealthCoach');
+  String get authRoleFitnessCoach => translate('authRoleFitnessCoach');
+  String get authRoleDietCoach => translate('authRoleDietCoach');
+  String get authRoleAdmin => translate('authRoleAdmin');
+  String get authResetSent => translate('authResetSent');
+  String get authConfirmPending => translate('authConfirmPending');
 }
 
 class _GlJsonLocalizationsDelegate

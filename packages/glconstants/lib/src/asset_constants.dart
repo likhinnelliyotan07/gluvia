@@ -5,6 +5,10 @@ abstract final class AssetConstants {
   /// Shared images.
   static const String imagesCommonDir = 'assets/images/common/';
 
+  /// Auth (login/signup) illustration asset path.
+  static const String authIllustration =
+      '${imagesCommonDir}auth_illustration.png';
+
   /// Onboarding imagery.
   static const String imagesOnboardingDir = 'assets/images/onboarding/';
 

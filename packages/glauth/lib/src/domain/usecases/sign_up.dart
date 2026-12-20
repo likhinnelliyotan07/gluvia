@@ -1,3 +1,4 @@
+import 'package:glconstants/glconstants.dart';
 import 'package:glcore/glcore.dart';
 
 import '../entities/auth_user.dart';
@@ -10,6 +11,7 @@ class SignUpParams {
     required this.email,
     required this.password,
     this.displayName,
+    this.role,
   });
 
   /// Account email.
@@ -20,6 +22,9 @@ class SignUpParams {
 
   /// Optional display name.
   final String? displayName;
+
+  /// Optional user role.
+  final UserRole? role;
 }
 
 /// Signs a user up.
@@ -34,5 +39,6 @@ class SignUp extends UseCase<AuthUser?, SignUpParams> {
         email: params.email,
         password: params.password,
         displayName: params.displayName,
+        role: params.role,
       );
 }
