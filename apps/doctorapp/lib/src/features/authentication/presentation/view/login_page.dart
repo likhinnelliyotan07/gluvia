@@ -19,8 +19,16 @@ class LoginPage extends StatelessWidget {
     final authCubit = getIt<AuthCubit>();
     final l10n = GlJsonLocalizations.of(context);
 
-    return BlocBuilder<AuthCubit, AuthState>(
+    return BlocConsumer<AuthCubit, AuthState>(
       bloc: authCubit,
+      listenWhen: (prev, curr) =>
+          curr.pendingEmail != null &&
+          curr.errorMessage != prev.errorMessage &&
+          (curr.errorMessage?.toLowerCase().contains('not confirmed') ?? false),
+      listener: (context, state) {
+        final email = Uri.encodeComponent(state.pendingEmail ?? '');
+        context.go('${RouteConstants.confirmEmailPath}?email=$email');
+      },
       builder: (context, state) {
         return GlLoginView(
           brandVariant: GlSplashBrandVariant.doctorStethoscope,

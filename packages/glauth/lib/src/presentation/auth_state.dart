@@ -14,6 +14,8 @@ class AuthState extends Equatable {
     this.errorMessage,
     this.isLoading = false,
     this.isSignUpConfirmationPending = false,
+    this.isConfirmationResent = false,
+    this.pendingEmail,
     this.isPasswordResetSent = false,
   });
 
@@ -32,6 +34,12 @@ class AuthState extends Equatable {
   /// Whether a sign-up completed but still awaits email confirmation.
   final bool isSignUpConfirmationPending;
 
+  /// Whether a confirmation email was re-sent.
+  final bool isConfirmationResent;
+
+  /// Email awaiting confirmation, if any.
+  final String? pendingEmail;
+
   /// Whether a password reset email was dispatched.
   final bool isPasswordResetSent;
 
@@ -42,6 +50,8 @@ class AuthState extends Equatable {
         errorMessage,
         isLoading,
         isSignUpConfirmationPending,
+        isConfirmationResent,
+        pendingEmail,
         isPasswordResetSent,
       ];
 }

@@ -66,6 +66,13 @@ GoRouter _buildRouter(AuthCubit authCubit) {
         name: 'signup',
         builder: (context, state) => const SignupPage(),
       ),
+      GoRoute(
+        path: RouteConstants.confirmEmailPath,
+        name: 'confirm_email',
+        builder: (context, state) => EmailConfirmPage(
+          email: state.uri.queryParameters['email'] ?? '',
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),

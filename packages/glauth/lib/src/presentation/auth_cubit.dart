@@ -32,6 +32,9 @@ class AuthCubit extends Cubit<AuthState> {
         AuthState(
           status: AuthStatus.unauthenticated,
           errorMessage: error.message,
+          pendingEmail: error.message.toLowerCase().contains('not confirmed')
+              ? email.trim()
+              : null,
         ),
       );
     } catch (error) {
@@ -65,9 +68,10 @@ class AuthCubit extends Cubit<AuthState> {
       );
       if (user == null) {
         emit(
-          const AuthState(
+          AuthState(
             status: AuthStatus.unauthenticated,
             isSignUpConfirmationPending: true,
+            pendingEmail: email.trim(),
           ),
         );
       } else {
@@ -78,6 +82,9 @@ class AuthCubit extends Cubit<AuthState> {
         AuthState(
           status: AuthStatus.unauthenticated,
           errorMessage: error.message,
+          pendingEmail: error.message.toLowerCase().contains('not confirmed')
+              ? email.trim()
+              : null,
         ),
       );
     } catch (error) {
@@ -113,6 +120,9 @@ class AuthCubit extends Cubit<AuthState> {
         AuthState(
           status: AuthStatus.unauthenticated,
           errorMessage: error.message,
+          pendingEmail: error.message.toLowerCase().contains('not confirmed')
+              ? email.trim()
+              : null,
         ),
       );
     } catch (error) {
@@ -120,6 +130,43 @@ class AuthCubit extends Cubit<AuthState> {
         AuthState(
           status: AuthStatus.unauthenticated,
           errorMessage: error.toString(),
+        ),
+      );
+    }
+  }
+
+  /// Resends the sign-up confirmation email to [email].
+  Future<void> resendConfirmationEmail({required String email}) async {
+    emit(
+      AuthState(
+        status: AuthStatus.unauthenticated,
+        isLoading: true,
+        pendingEmail: email.trim(),
+      ),
+    );
+    try {
+      await _repository.resendConfirmationEmail(email: email);
+      emit(
+        AuthState(
+          status: AuthStatus.unauthenticated,
+          isConfirmationResent: true,
+          pendingEmail: email.trim(),
+        ),
+      );
+    } on GlAuthException catch (error) {
+      emit(
+        AuthState(
+          status: AuthStatus.unauthenticated,
+          errorMessage: error.message,
+          pendingEmail: email.trim(),
+        ),
+      );
+    } catch (error) {
+      emit(
+        AuthState(
+          status: AuthStatus.unauthenticated,
+          errorMessage: error.toString(),
+          pendingEmail: email.trim(),
         ),
       );
     }

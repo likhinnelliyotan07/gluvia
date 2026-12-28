@@ -8,6 +8,7 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
   const PatientProfileModel({
     required this.dateOfBirth,
     this.age,
+    this.avatarUrl,
     this.gender,
     this.phone,
     this.emergencyContactName,
@@ -25,6 +26,7 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
       PatientProfileModel(
         dateOfBirth: details.dateOfBirth,
         age: details.age,
+        avatarUrl: details.avatarUrl,
         gender: details.gender,
         phone: details.phone,
         emergencyContactName: details.emergencyContactName,
@@ -44,6 +46,7 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
             ? null
             : DateTime.parse(json['date_of_birth'] as String),
         age: (json['age'] as num?)?.toInt(),
+        avatarUrl: _trimOrNull(json['avatar_url']),
         gender: PatientGender.fromWireName(
           json['gender'] as String?,
         ),
@@ -64,6 +67,9 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
 
   /// Age in years.
   final int? age;
+
+  /// Uploaded profile photo URL.
+  final String? avatarUrl;
 
   /// Gender identity.
   final PatientGender? gender;
@@ -109,6 +115,7 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
   Map<String, dynamic> toJson() => <String, dynamic>{
         'date_of_birth': dateOfBirth?.toIso8601String().split('T').first,
         'age': age,
+        'avatar_url': _trimOrNull(avatarUrl),
         'gender': gender?.wireName,
         'phone': _trimOrNull(phone),
         'emergency_contact_name': _trimOrNull(emergencyContactName),
@@ -126,6 +133,7 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
   PatientProfileDetails toEntity() => PatientProfileDetails(
         dateOfBirth: dateOfBirth,
         age: age,
+        avatarUrl: avatarUrl,
         gender: gender,
         phone: phone,
         emergencyContactName: emergencyContactName,
@@ -142,6 +150,7 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
   List<Object?> get props => [
         dateOfBirth,
         age,
+        avatarUrl,
         gender,
         phone,
         emergencyContactName,

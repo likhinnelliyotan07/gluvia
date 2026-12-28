@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glcore/glcore.dart';
 import 'package:patientapp/src/features/onboarding/onboarding.dart';
@@ -6,6 +8,13 @@ class _FakeOnboardingRepository implements OnboardingRepository {
   PatientOnboardingData? submitted;
   bool shouldFailSubmit = false;
   bool shouldFailOptions = false;
+
+  @override
+  Future<String> uploadAvatar({
+    required Uint8List bytes,
+    required String fileName,
+  }) async =>
+      'https://example.com/avatars/$fileName';
 
   @override
   Future<OnboardingOptions> getOnboardingOptions() async {

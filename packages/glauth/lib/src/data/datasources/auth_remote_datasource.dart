@@ -28,6 +28,9 @@ abstract class AuthRemoteDatasource {
   /// Sends a password reset email to [email].
   Future<void> resetPassword({required String email});
 
+  /// Resends the sign-up confirmation email to [email].
+  Future<void> resendConfirmationEmail({required String email});
+
   /// Restores the remote session, if the backend has a persisted one.
   Future<SessionModel?> restoreSession();
 
@@ -83,6 +86,13 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   Future<void> resetPassword({required String email}) async {
     throw UnimplementedError(
       'AuthRemoteDatasourceImpl.resetPassword is not implemented yet',
+    );
+  }
+
+  @override
+  Future<void> resendConfirmationEmail({required String email}) async {
+    throw UnimplementedError(
+      'AuthRemoteDatasourceImpl.resendConfirmationEmail is not implemented yet',
     );
   }
 

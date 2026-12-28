@@ -82,6 +82,10 @@ class AuthRepositoryImpl implements AuthRepository {
       _remote.resetPassword(email: email);
 
   @override
+  Future<void> resendConfirmationEmail({required String email}) =>
+      _remote.resendConfirmationEmail(email: email);
+
+  @override
   Future<void> signOut() async {
     await _remote.signOut();
     await _local.clearSession();

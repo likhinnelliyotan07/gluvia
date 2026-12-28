@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glcore/glcore.dart';
 
@@ -20,12 +22,21 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   OnboardingCubit({
     required GetOnboardingOptions getOnboardingOptions,
     required SubmitOnboarding submitOnboarding,
+    Future<String> Function({
+      required Uint8List bytes,
+      required String fileName,
+    })? uploadAvatar,
   })  : _getOnboardingOptions = getOnboardingOptions,
         _submitOnboarding = submitOnboarding,
+        _uploadAvatar = uploadAvatar,
         super(const OnboardingState());
 
   final GetOnboardingOptions _getOnboardingOptions;
   final SubmitOnboarding _submitOnboarding;
+  final Future<String> Function({
+    required Uint8List bytes,
+    required String fileName,
+  })? _uploadAvatar;
 
   /// Loads the allergen, condition and diet type catalogs.
   Future<void> loadOptions() async {
@@ -123,6 +134,8 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   void dateOfBirthChanged(String value) =>
       emit(state.copyWith(dateOfBirthInput: value));
   void ageChanged(String value) => emit(state.copyWith(ageInput: value));
+  void avatarSelected(Uint8List bytes, String fileName) =>
+      emit(state.copyWith(avatarBytes: bytes, avatarFileName: fileName));
   void genderChanged(PatientGender? value) =>
       emit(state.copyWith(gender: value));
   void phoneChanged(String value) => emit(state.copyWith(phoneInput: value));
@@ -244,7 +257,36 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       ),
     );
     try {
-      await _submitOnboarding(data);
+      String? avatarUrl;
+      final bytes = state.avatarBytes;
+      final fileName = state.avatarFileName;
+      if (bytes != null && fileName != null && _uploadAvatar != null) {
+        avatarUrl = await _uploadAvatar(bytes: bytes, fileName: fileName);
+      }
+      final finalData = avatarUrl == null
+          ? data
+          : PatientOnboardingData(
+              profile: PatientProfileDetails(
+                dateOfBirth: data.profile.dateOfBirth,
+                age: data.profile.age,
+                avatarUrl: avatarUrl,
+                gender: data.profile.gender,
+                phone: data.profile.phone,
+                emergencyContactName: data.profile.emergencyContactName,
+                emergencyContactPhone: data.profile.emergencyContactPhone,
+                emergencyContactRelationship:
+                    data.profile.emergencyContactRelationship,
+                emergencyContactNotes: data.profile.emergencyContactNotes,
+                medicalNotes: data.profile.medicalNotes,
+                heightCm: data.profile.heightCm,
+                weightKg: data.profile.weightKg,
+                bloodGroup: data.profile.bloodGroup,
+              ),
+              allergies: data.allergies,
+              medicalConditions: data.medicalConditions,
+              dietPreference: data.dietPreference,
+            );
+      await _submitOnboarding(finalData);
       emit(
         state.copyWith(
           status: OnboardingStatus.success,

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:glnetwork/glnetwork.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -83,6 +85,23 @@ class SupabaseTableGateway {
             .select()
             .eq(matchColumn, matchValue);
         return List<Map<String, dynamic>>.from(data);
+      });
+
+  /// Uploads binary [bytes] to [bucket] at [path] and returns its public URL.
+  Future<String> uploadPublicBytes({
+    required String bucket,
+    required String path,
+    required Uint8List bytes,
+    String contentType = 'image/jpeg',
+  }) =>
+      _guard(() async {
+        final storage = Supabase.instance.client.storage.from(bucket);
+        await storage.uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(contentType: contentType, upsert: true),
+        );
+        return storage.getPublicUrl(path);
       });
 
   Future<T> _guard<T>(Future<T> Function() action) async {

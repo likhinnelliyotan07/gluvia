@@ -33,6 +33,7 @@ class PatientProfileDetails extends Equatable {
   const PatientProfileDetails({
     this.dateOfBirth,
     this.age,
+    this.avatarUrl,
     this.gender,
     this.phone,
     this.emergencyContactName,
@@ -50,6 +51,9 @@ class PatientProfileDetails extends Equatable {
 
   /// Age in years.
   final int? age;
+
+  /// Uploaded profile photo URL.
+  final String? avatarUrl;
 
   /// Gender identity.
   final PatientGender? gender;
@@ -85,6 +89,7 @@ class PatientProfileDetails extends Equatable {
   List<Object?> get props => [
         dateOfBirth,
         age,
+        avatarUrl,
         gender,
         phone,
         emergencyContactName,

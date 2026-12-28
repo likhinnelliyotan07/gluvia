@@ -36,5 +36,10 @@
   "authTagline": "മികച്ച പരിചരണം. വേഗത്തിലുള്ള രോഗശാന്തി.",
   "authWelcomeSubtitle": "നിങ്ങളുടെ ക്ലിനിക്കൽ വർക്ക്‌സ്‌പെയ്‌സ് തുറക്കാൻ സൈൻ ഇൻ ചെയ്യുക",
   "authNoAccountAction": "അഡ്മിനെ ബന്ധപ്പെടുക",
-  "authCreateSubtitle": "Gluvia Clinical-ൽ ചേരുക"
+  "authCreateSubtitle": "Gluvia Clinical-ൽ ചേരുക",
+  "authConfirmTitle": "നിങ്ങളുടെ ഇമെയിൽ സ്ഥിരീകരിക്കുക",
+  "authConfirmSubtitle": "{email} എന്നതിലേക്ക് ഞങ്ങൾ ഒരു സ്ഥിരീകരണ ലിങ്ക് അയച്ചിട്ടുണ്ട്.\nനിങ്ങളുടെ അക്കൗണ്ട് സജീവമാക്കാൻ ഇൻബോക്സ് പരിശോധിച്ച് ലിങ്കിൽ ക്ലിക്ക് ചെയ്യുക.",
+  "authResendConfirmButton": "സ്ഥിരീകരണ ഇമെയിൽ വീണ്ടും അയക്കുക",
+  "authConfirmResent": "സ്ഥിരീകരണ ഇമെയിൽ വീണ്ടും അയച്ചു! ദയവായി ഇൻബോക്സ് പരിശോധിക്കുക.",
+  "authBackToSignIn": "സൈൻ ഇൻ പേജിലേക്ക് മടങ്ങുക"
 }

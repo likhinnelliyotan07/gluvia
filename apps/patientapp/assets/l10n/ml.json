@@ -80,5 +80,10 @@
   "onboardingRelSibling": "സഹോദരൻ/സഹോദരി",
   "onboardingRelChild": "കുട്ടി",
   "onboardingRelFriend": "സുഹൃത്ത്",
-  "onboardingRelOther": "മറ്റുള്ളവ"
+  "onboardingRelOther": "മറ്റുള്ളവ",
+  "authConfirmTitle": "നിങ്ങളുടെ ഇമെയിൽ സ്ഥിരീകരിക്കുക",
+  "authConfirmSubtitle": "{email} എന്നതിലേക്ക് ഞങ്ങൾ ഒരു സ്ഥിരീകരണ ലിങ്ക് അയച്ചിട്ടുണ്ട്.\nനിങ്ങളുടെ അക്കൗണ്ട് സജീവമാക്കാൻ ഇൻബോക്സ് പരിശോധിച്ച് ലിങ്കിൽ ക്ലിക്ക് ചെയ്യുക.",
+  "authResendConfirmButton": "സ്ഥിരീകരണ ഇമെയിൽ വീണ്ടും അയക്കുക",
+  "authConfirmResent": "സ്ഥിരീകരണ ഇമെയിൽ വീണ്ടും അയച്ചു! ദയവായി ഇൻബോക്സ് പരിശോധിക്കുക.",
+  "authBackToSignIn": "സൈൻ ഇൻ പേജിലേക്ക് മടങ്ങുക"
 }

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:glnetwork/glnetwork.dart';
 import 'package:supabase_integration/supabase_integration.dart';
 
@@ -20,6 +22,12 @@ abstract class OnboardingRemoteDatasource {
 
   /// Persists the collected onboarding [data].
   Future<void> persist(PatientOnboardingData data);
+
+  /// Uploads a profile photo and returns its public URL.
+  Future<String> uploadAvatar({
+    required Uint8List bytes,
+    required String fileName,
+  });
 }
 
 /// Supabase-backed implementation routed through
@@ -49,6 +57,23 @@ class OnboardingRemoteDatasourceImpl implements OnboardingRemoteDatasource {
       allergens: allergens.map((model) => model.toEntity()).toList(),
       conditions: conditions.map((model) => model.toEntity()).toList(),
       dietTypes: dietTypes.map((model) => model.toEntity()).toList(),
+    );
+  }
+
+  @override
+  Future<String> uploadAvatar({
+    required Uint8List bytes,
+    required String fileName,
+  }) async {
+    final patientId = _gateway.currentUserId;
+    if (patientId == null) {
+      throw const NetworkException('Sign in before uploading a profile photo.');
+    }
+    final sanitized = fileName.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
+    return _gateway.uploadPublicBytes(
+      bucket: 'avatars',
+      path: '$patientId/$sanitized',
+      bytes: bytes,
     );
   }
 

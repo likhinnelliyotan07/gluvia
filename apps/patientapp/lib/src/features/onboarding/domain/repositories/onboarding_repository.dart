@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import '../entities/onboarding_options.dart';
 import '../entities/patient_onboarding_data.dart';
 
@@ -5,6 +7,12 @@ import '../entities/patient_onboarding_data.dart';
 abstract class OnboardingRepository {
   /// Loads the option catalogs (allergens, conditions, diet types).
   Future<OnboardingOptions> getOnboardingOptions();
+
+  /// Uploads a profile photo and returns its public URL.
+  Future<String> uploadAvatar({
+    required Uint8List bytes,
+    required String fileName,
+  });
 
   /// Submits the collected onboarding [data].
   Future<void> submitOnboarding(PatientOnboardingData data);

@@ -1,6 +1,7 @@
 /// App-level composition of the shared glauth feature.
 library;
 
+export 'presentation/view/email_confirm_page.dart';
 export 'presentation/view/login_page.dart';
 export 'presentation/view/signup_page.dart';
 export 'presentation/widgets/login_form.dart';

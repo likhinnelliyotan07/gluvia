@@ -243,6 +243,7 @@ void registerFeatureDependencies() {
       () => OnboardingCubit(
         getOnboardingOptions: getIt<GetOnboardingOptions>(),
         submitOnboarding: getIt<SubmitOnboarding>(),
+        uploadAvatar: getIt<OnboardingRepository>().uploadAvatar,
       ),
     );
 

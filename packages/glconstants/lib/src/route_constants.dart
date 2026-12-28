@@ -12,6 +12,9 @@ abstract final class RouteConstants {
   /// Sign-up page.
   static const String signupPath = '/signup';
 
+  /// Email confirmation / verification page.
+  static const String confirmEmailPath = '/confirm-email';
+
   /// Onboarding page.
   static const String onboardingPath = '/onboarding';
 

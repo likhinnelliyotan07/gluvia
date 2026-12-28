@@ -12,6 +12,7 @@ export 'src/auth/gl_auth_inputs.dart';
 export 'src/auth/gl_auth_screens.dart';
 export 'src/auth/gl_auth_shell.dart';
 export 'src/auth/gl_coach_role_selector.dart';
+export 'src/auth/gl_email_confirm_view.dart';
 export 'src/avatars/gl_avatar.dart';
 export 'src/badges/gl_badge.dart';
 export 'src/bottom_sheets/gl_bottom_sheet.dart';

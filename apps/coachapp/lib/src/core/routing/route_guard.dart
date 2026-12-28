@@ -17,7 +17,8 @@ class AuthRouteGuard {
   String? redirect(BuildContext context, GoRouterState state) {
     final status = _authCubit.state.status;
     final isOnAuthPage = state.matchedLocation == RouteConstants.loginPath ||
-        state.matchedLocation == RouteConstants.signupPath;
+        state.matchedLocation == RouteConstants.signupPath ||
+        state.matchedLocation == RouteConstants.confirmEmailPath;
     final isOnPublicPage =
         isOnAuthPage || state.matchedLocation == RouteConstants.splashPath;
     if (status == AuthStatus.unauthenticated && !isOnPublicPage) {

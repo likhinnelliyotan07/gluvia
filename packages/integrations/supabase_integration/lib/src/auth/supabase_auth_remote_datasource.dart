@@ -80,6 +80,14 @@ class SupabaseAuthRemoteDatasource implements AuthRemoteDatasource {
         () => _authClient.resetPasswordForEmail(email.trim()),
       );
 
+  @override
+  Future<void> resendConfirmationEmail({required String email}) => _guard(
+        () => _authClient.resend(
+          type: OtpType.signup,
+          email: email.trim(),
+        ),
+      );
+
   Future<SessionModel?> _signInWithOAuth(OAuthProvider provider) =>
       _guard(() async {
         await _authClient.signInWithOAuth(provider);

@@ -42,8 +42,14 @@ class SignupPage extends StatelessWidget {
       ),
     ];
 
-    return BlocBuilder<AuthCubit, AuthState>(
+    return BlocConsumer<AuthCubit, AuthState>(
       bloc: authCubit,
+      listenWhen: (prev, curr) =>
+          !prev.isSignUpConfirmationPending && curr.isSignUpConfirmationPending,
+      listener: (context, state) {
+        final email = Uri.encodeComponent(state.pendingEmail ?? '');
+        context.go('${RouteConstants.confirmEmailPath}?email=$email');
+      },
       builder: (context, state) {
         return GlSignupView<UserRole>(
           brandVariant: GlSplashBrandVariant.coachTeam,

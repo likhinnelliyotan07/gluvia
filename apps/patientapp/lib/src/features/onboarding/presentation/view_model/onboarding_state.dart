@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:equatable/equatable.dart';
 
 import '../../domain/entities/allergy.dart';
@@ -37,6 +39,8 @@ class OnboardingState extends Equatable {
     this.options = OnboardingOptions.empty,
     this.dateOfBirthInput = '',
     this.ageInput = '',
+    this.avatarBytes,
+    this.avatarFileName,
     this.gender,
     this.phoneInput = '',
     this.emergencyContactNameInput = '',
@@ -78,6 +82,12 @@ class OnboardingState extends Equatable {
 
   /// Step 1: age input (years).
   final String ageInput;
+
+  /// Step 1: selected profile photo bytes (in-memory preview + upload).
+  final Uint8List? avatarBytes;
+
+  /// Step 1: selected profile photo filename.
+  final String? avatarFileName;
 
   /// Step 1: gender selection.
   final PatientGender? gender;
@@ -147,6 +157,8 @@ class OnboardingState extends Equatable {
     OnboardingOptions? options,
     String? dateOfBirthInput,
     String? ageInput,
+    Uint8List? avatarBytes,
+    String? avatarFileName,
     PatientGender? gender,
     String? phoneInput,
     String? emergencyContactNameInput,
@@ -172,6 +184,8 @@ class OnboardingState extends Equatable {
         options: options ?? this.options,
         dateOfBirthInput: dateOfBirthInput ?? this.dateOfBirthInput,
         ageInput: ageInput ?? this.ageInput,
+        avatarBytes: avatarBytes ?? this.avatarBytes,
+        avatarFileName: avatarFileName ?? this.avatarFileName,
         gender: gender ?? this.gender,
         phoneInput: phoneInput ?? this.phoneInput,
         emergencyContactNameInput:
@@ -202,6 +216,8 @@ class OnboardingState extends Equatable {
         options,
         dateOfBirthInput,
         ageInput,
+        avatarBytes,
+        avatarFileName,
         gender,
         phoneInput,
         emergencyContactNameInput,

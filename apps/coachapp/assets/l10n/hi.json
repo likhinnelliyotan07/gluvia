@@ -36,5 +36,10 @@
   "authTagline": "सहयोग। मार्गदर्शन। सशक्तिकरण।",
   "authWelcomeSubtitle": "अपने मरीजों और कार्यक्रमों को प्रबंधित करने के लिए साइन इन करें",
   "authNoAccountAction": "संपर्क करें",
-  "authCreateSubtitle": "Gluvia Care से जुड़ें"
+  "authCreateSubtitle": "Gluvia Care से जुड़ें",
+  "authConfirmTitle": "अपना ईमेल सत्यापित करें",
+  "authConfirmSubtitle": "हमने {email} पर एक पुष्टिकरण लिंक भेजा है।\nकृपया अपना इनबॉक्स जांचें और अपना खाता सक्रिय करने के लिए लिंक पर क्लिक करें।",
+  "authResendConfirmButton": "पुष्टिकरण ईमेल पुनः भेजें",
+  "authConfirmResent": "पुष्टिकरण ईमेल पुनः भेजा गया! कृपया अपना इनबॉक्स जांचें।",
+  "authBackToSignIn": "साइन इन पर वापस जाएं"
 }

@@ -63,6 +63,7 @@ dependencies:
     path: ../../packages/features/video_consultation
   notifications:
     path: ../../packages/features/notifications
+  image_picker: ^1.2.4
 
 dev_dependencies:
   flutter_test:

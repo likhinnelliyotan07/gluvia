@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:glcore/glcore.dart';
 import 'package:glnetwork/glnetwork.dart';
 
@@ -18,6 +20,18 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
   Future<OnboardingOptions> getOnboardingOptions() async {
     try {
       return await _remote.fetchOptions();
+    } on NetworkException catch (error) {
+      throw NetworkFailure(message: error.message, code: error.code);
+    }
+  }
+
+  @override
+  Future<String> uploadAvatar({
+    required Uint8List bytes,
+    required String fileName,
+  }) async {
+    try {
+      return await _remote.uploadAvatar(bytes: bytes, fileName: fileName);
     } on NetworkException catch (error) {
       throw NetworkFailure(message: error.message, code: error.code);
     }

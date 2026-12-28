@@ -1,7 +1,10 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gldesign/gldesign.dart';
 import 'package:glui/glui.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../view_model/onboarding_cubit.dart';
 import '../view_model/onboarding_state.dart';
@@ -72,7 +75,11 @@ class PatientDetailsStep extends StatelessWidget {
             SizedBox(height: dims.spacingMd),
             const OnboardingStepDots(activeStep: 0),
             SizedBox(height: dims.spacingMd),
-            _AvatarPlaceholder(splashTheme: splashTheme),
+            _AvatarPlaceholder(
+              splashTheme: splashTheme,
+              avatarBytes: state.avatarBytes,
+              onTap: () => _pickAvatar(cubit),
+            ),
             SizedBox(height: dims.spacingSm),
             Text(
               l10n.translate('onboardingPhotoTitle'),
@@ -154,37 +161,62 @@ class PatientDetailsStep extends StatelessWidget {
       },
     );
   }
+
+  Future<void> _pickAvatar(OnboardingCubit cubit) async {
+    final file = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 800,
+      imageQuality: 85,
+    );
+    if (file == null) return;
+    final bytes = await file.readAsBytes();
+    cubit.avatarSelected(bytes, file.name);
+  }
 }
 
 class _AvatarPlaceholder extends StatelessWidget {
-  const _AvatarPlaceholder({required this.splashTheme});
+  const _AvatarPlaceholder({
+    required this.splashTheme,
+    required this.avatarBytes,
+    required this.onTap,
+  });
 
   final GlSplashThemeExtension splashTheme;
+  final Uint8List? avatarBytes;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        CircleAvatar(
-          radius: 44,
-          backgroundColor: splashTheme.blobColor1,
-          child: Icon(
-            Icons.person,
-            size: 48,
-            color: splashTheme.titleColor,
+    return GestureDetector(
+      onTap: onTap,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          CircleAvatar(
+            radius: 44,
+            backgroundColor: splashTheme.blobColor1,
+            backgroundImage:
+                avatarBytes != null ? MemoryImage(avatarBytes!) : null,
+            child: avatarBytes != null
+                ? null
+                : Icon(
+                    Icons.person,
+                    size: 48,
+                    color: splashTheme.titleColor,
+                  ),
           ),
-        ),
-        Positioned(
-          right: -2,
-          bottom: -2,
-          child: CircleAvatar(
-            radius: 15,
-            backgroundColor: splashTheme.taglineColor,
-            child: const Icon(Icons.camera_alt, size: 15, color: Colors.white),
+          Positioned(
+            right: -2,
+            bottom: -2,
+            child: CircleAvatar(
+              radius: 15,
+              backgroundColor: splashTheme.taglineColor,
+              child:
+                  const Icon(Icons.camera_alt, size: 15, color: Colors.white),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

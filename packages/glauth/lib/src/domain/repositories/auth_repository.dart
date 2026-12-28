@@ -27,6 +27,9 @@ abstract class AuthRepository {
   /// Sends a password reset email to [email].
   Future<void> resetPassword({required String email});
 
+  /// Resends the sign-up confirmation email to [email].
+  Future<void> resendConfirmationEmail({required String email});
+
   /// Signs the current user out.
   Future<void> signOut();
 

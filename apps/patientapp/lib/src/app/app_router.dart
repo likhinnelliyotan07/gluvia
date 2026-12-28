@@ -57,6 +57,13 @@ GoRouter _buildRouter(AuthCubit authCubit) {
         builder: (context, state) => const SignupPage(),
       ),
       GoRoute(
+        path: RouteConstants.confirmEmailPath,
+        name: 'confirm_email',
+        builder: (context, state) => EmailConfirmPage(
+          email: state.uri.queryParameters['email'] ?? '',
+        ),
+      ),
+      GoRoute(
         path: RouteConstants.onboardingPath,
         name: 'onboarding',
         builder: (context, state) => const OnboardingPage(),
