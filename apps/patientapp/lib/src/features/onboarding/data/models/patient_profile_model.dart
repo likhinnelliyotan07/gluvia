@@ -7,10 +7,14 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
   /// Creates the model.
   const PatientProfileModel({
     required this.dateOfBirth,
+    this.age,
     this.gender,
     this.phone,
     this.emergencyContactName,
     this.emergencyContactPhone,
+    this.emergencyContactRelationship,
+    this.emergencyContactNotes,
+    this.medicalNotes,
     this.heightCm,
     this.weightKg,
     this.bloodGroup,
@@ -20,10 +24,14 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
   factory PatientProfileModel.fromEntity(PatientProfileDetails details) =>
       PatientProfileModel(
         dateOfBirth: details.dateOfBirth,
+        age: details.age,
         gender: details.gender,
         phone: details.phone,
         emergencyContactName: details.emergencyContactName,
         emergencyContactPhone: details.emergencyContactPhone,
+        emergencyContactRelationship: details.emergencyContactRelationship,
+        emergencyContactNotes: details.emergencyContactNotes,
+        medicalNotes: details.medicalNotes,
         heightCm: details.heightCm,
         weightKg: details.weightKg,
         bloodGroup: details.bloodGroup,
@@ -35,12 +43,17 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
         dateOfBirth: json['date_of_birth'] == null
             ? null
             : DateTime.parse(json['date_of_birth'] as String),
+        age: (json['age'] as num?)?.toInt(),
         gender: PatientGender.fromWireName(
           json['gender'] as String?,
         ),
         phone: _trimOrNull(json['phone']),
         emergencyContactName: _trimOrNull(json['emergency_contact_name']),
         emergencyContactPhone: _trimOrNull(json['emergency_contact_phone']),
+        emergencyContactRelationship:
+            _trimOrNull(json['emergency_contact_relationship']),
+        emergencyContactNotes: _trimOrNull(json['emergency_contact_notes']),
+        medicalNotes: _trimOrNull(json['medical_notes']),
         heightCm: (json['height_cm'] as num?)?.toDouble(),
         weightKg: (json['weight_kg'] as num?)?.toDouble(),
         bloodGroup: _trimOrNull(json['blood_group']),
@@ -48,6 +61,9 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
 
   /// Date of birth.
   final DateTime? dateOfBirth;
+
+  /// Age in years.
+  final int? age;
 
   /// Gender identity.
   final PatientGender? gender;
@@ -60,6 +76,15 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
 
   /// Emergency contact phone number.
   final String? emergencyContactPhone;
+
+  /// Emergency contact relationship.
+  final String? emergencyContactRelationship;
+
+  /// Emergency contact additional notes.
+  final String? emergencyContactNotes;
+
+  /// Medical notes.
+  final String? medicalNotes;
 
   /// Height in centimeters.
   final double? heightCm;
@@ -83,10 +108,15 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
   @override
   Map<String, dynamic> toJson() => <String, dynamic>{
         'date_of_birth': dateOfBirth?.toIso8601String().split('T').first,
+        'age': age,
         'gender': gender?.wireName,
         'phone': _trimOrNull(phone),
         'emergency_contact_name': _trimOrNull(emergencyContactName),
         'emergency_contact_phone': _trimOrNull(emergencyContactPhone),
+        'emergency_contact_relationship':
+            _trimOrNull(emergencyContactRelationship),
+        'emergency_contact_notes': _trimOrNull(emergencyContactNotes),
+        'medical_notes': _trimOrNull(medicalNotes),
         'height_cm': heightCm,
         'weight_kg': weightKg,
         'blood_group': _trimOrNull(bloodGroup),
@@ -95,10 +125,14 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
   @override
   PatientProfileDetails toEntity() => PatientProfileDetails(
         dateOfBirth: dateOfBirth,
+        age: age,
         gender: gender,
         phone: phone,
         emergencyContactName: emergencyContactName,
         emergencyContactPhone: emergencyContactPhone,
+        emergencyContactRelationship: emergencyContactRelationship,
+        emergencyContactNotes: emergencyContactNotes,
+        medicalNotes: medicalNotes,
         heightCm: heightCm,
         weightKg: weightKg,
         bloodGroup: bloodGroup,
@@ -107,10 +141,14 @@ class PatientProfileModel extends BaseModel<PatientProfileDetails> {
   @override
   List<Object?> get props => [
         dateOfBirth,
+        age,
         gender,
         phone,
         emergencyContactName,
         emergencyContactPhone,
+        emergencyContactRelationship,
+        emergencyContactNotes,
+        medicalNotes,
         heightCm,
         weightKg,
         bloodGroup,

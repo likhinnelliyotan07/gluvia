@@ -32,10 +32,14 @@ class PatientProfileDetails extends Equatable {
   /// Creates the profile details.
   const PatientProfileDetails({
     this.dateOfBirth,
+    this.age,
     this.gender,
     this.phone,
     this.emergencyContactName,
     this.emergencyContactPhone,
+    this.emergencyContactRelationship,
+    this.emergencyContactNotes,
+    this.medicalNotes,
     this.heightCm,
     this.weightKg,
     this.bloodGroup,
@@ -43,6 +47,9 @@ class PatientProfileDetails extends Equatable {
 
   /// Date of birth (`yyyy-MM-dd`).
   final DateTime? dateOfBirth;
+
+  /// Age in years.
+  final int? age;
 
   /// Gender identity.
   final PatientGender? gender;
@@ -56,6 +63,15 @@ class PatientProfileDetails extends Equatable {
   /// Emergency contact phone number.
   final String? emergencyContactPhone;
 
+  /// Emergency contact relationship.
+  final String? emergencyContactRelationship;
+
+  /// Emergency contact additional notes.
+  final String? emergencyContactNotes;
+
+  /// Additional medical notes.
+  final String? medicalNotes;
+
   /// Height in centimeters.
   final double? heightCm;
 
@@ -68,10 +84,14 @@ class PatientProfileDetails extends Equatable {
   @override
   List<Object?> get props => [
         dateOfBirth,
+        age,
         gender,
         phone,
         emergencyContactName,
         emergencyContactPhone,
+        emergencyContactRelationship,
+        emergencyContactNotes,
+        medicalNotes,
         heightCm,
         weightKg,
         bloodGroup,

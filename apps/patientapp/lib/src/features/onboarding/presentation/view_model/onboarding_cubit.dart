@@ -38,12 +38,16 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     try {
       final options = await _getOnboardingOptions(const NoParams());
       emit(
-        state.copyWith(status: OnboardingStatus.success, options: options),
+        state.copyWith(
+          status: OnboardingStatus.success,
+          options: options,
+        ),
       );
     } on Failure catch (error) {
       emit(
         state.copyWith(
           status: OnboardingStatus.failure,
+          options: _fallbackOptions,
           errorMessage: error.message,
         ),
       );
@@ -51,11 +55,49 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       emit(
         state.copyWith(
           status: OnboardingStatus.failure,
+          options: _fallbackOptions,
           errorMessage: error.toString(),
         ),
       );
     }
   }
+
+  static const OnboardingOptions _fallbackOptions = OnboardingOptions(
+    allergens: [
+      AllergenOption(key: 'nuts', displayName: 'Nuts'),
+      AllergenOption(key: 'dairy', displayName: 'Dairy'),
+      AllergenOption(key: 'pollen', displayName: 'Pollen'),
+    ],
+    conditions: [
+      ConditionOption(key: 'diabetes', displayName: 'Diabetes'),
+      ConditionOption(key: 'hypertension', displayName: 'Hypertension'),
+      ConditionOption(key: 'thyroid', displayName: 'Thyroid'),
+      ConditionOption(key: 'heart_disease', displayName: 'Heart Disease'),
+      ConditionOption(key: 'others', displayName: 'Others'),
+    ],
+    dietTypes: [
+      DietTypeOption(
+        key: 'vegetarian',
+        displayName: 'Vegetarian',
+        icon: 'leaf',
+      ),
+      DietTypeOption(
+        key: 'non_vegetarian',
+        displayName: 'Non-Veg',
+        icon: 'meat',
+      ),
+      DietTypeOption(
+        key: 'vegan',
+        displayName: 'Vegan',
+        icon: 'sprout',
+      ),
+      DietTypeOption(
+        key: 'other',
+        displayName: 'Others',
+        icon: 'more',
+      ),
+    ],
+  );
 
   /// Moves to the next step when possible.
   void nextStep() {
@@ -80,17 +122,38 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   /// Step 1 bindings.
   void dateOfBirthChanged(String value) =>
       emit(state.copyWith(dateOfBirthInput: value));
+  void ageChanged(String value) => emit(state.copyWith(ageInput: value));
   void genderChanged(PatientGender? value) =>
       emit(state.copyWith(gender: value));
   void phoneChanged(String value) => emit(state.copyWith(phoneInput: value));
-  void emergencyContactNameChanged(String value) =>
-      emit(state.copyWith(emergencyContactNameInput: value));
-  void emergencyContactPhoneChanged(String value) =>
-      emit(state.copyWith(emergencyContactPhoneInput: value));
   void heightChanged(String value) => emit(state.copyWith(heightInput: value));
   void weightChanged(String value) => emit(state.copyWith(weightInput: value));
   void bloodGroupChanged(String? value) =>
       emit(state.copyWith(bloodGroup: value));
+
+  /// Step 2 bindings: allergies text, medical notes.
+  void allergiesTextChanged(String value) {
+    final parsed = value
+        .split(',')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .map((name) => Allergy(allergen: name))
+        .toList();
+    emit(state.copyWith(allergiesInput: value, allergies: parsed));
+  }
+
+  void medicalNotesChanged(String value) =>
+      emit(state.copyWith(medicalNotesInput: value));
+
+  /// Step 3 bindings: emergency contact.
+  void emergencyContactNameChanged(String value) =>
+      emit(state.copyWith(emergencyContactNameInput: value));
+  void emergencyContactPhoneChanged(String value) =>
+      emit(state.copyWith(emergencyContactPhoneInput: value));
+  void emergencyRelationshipChanged(String? value) =>
+      emit(state.copyWith(emergencyRelationshipInput: value));
+  void emergencyNotesChanged(String value) =>
+      emit(state.copyWith(emergencyNotesInput: value));
 
   /// Step 2 bindings: toggling a catalog option adds/removes the entry.
   void toggleAllergen(AllergenOption option) {
@@ -229,6 +292,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
 
   PatientProfileDetails? _parseProfile() {
     final dobInput = state.dateOfBirthInput.trim();
+    final ageInput = state.ageInput.trim();
     final heightInput = state.heightInput.trim();
     final weightInput = state.weightInput.trim();
 
@@ -236,6 +300,11 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       dobInput,
       DateTime.tryParse,
       OnboardingValidationIssue.invalidDate,
+    );
+    final age = _parseOptional(
+      ageInput,
+      int.tryParse,
+      OnboardingValidationIssue.invalidAge,
     );
     final height = _parseOptional(
       heightInput,
@@ -247,15 +316,19 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       double.tryParse,
       OnboardingValidationIssue.invalidWeight,
     );
-    if (!dob.isValid || !height.isValid || !weight.isValid) {
+    if (!dob.isValid || !age.isValid || !height.isValid || !weight.isValid) {
       return null;
     }
     return PatientProfileDetails(
       dateOfBirth: dob.value,
+      age: age.value,
       gender: state.gender,
       phone: _trimOrNull(state.phoneInput),
       emergencyContactName: _trimOrNull(state.emergencyContactNameInput),
       emergencyContactPhone: _trimOrNull(state.emergencyContactPhoneInput),
+      emergencyContactRelationship: state.emergencyRelationshipInput,
+      emergencyContactNotes: _trimOrNull(state.emergencyNotesInput),
+      medicalNotes: _trimOrNull(state.medicalNotesInput),
       heightCm: height.value,
       weightKg: weight.value,
       bloodGroup: state.bloodGroup,

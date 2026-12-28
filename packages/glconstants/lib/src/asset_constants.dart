@@ -16,6 +16,10 @@ abstract final class AssetConstants {
   static const String splashIllustration =
       '${imagesOnboardingDir}splash_illustration.png';
 
+  /// Patient onboarding family illustration asset path.
+  static const String onboardingFamilyIllustration =
+      '${imagesOnboardingDir}onboarding_family.png';
+
   /// Placeholder imagery.
   static const String imagesPlaceholdersDir = 'assets/images/placeholders/';
 
