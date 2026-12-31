@@ -78,12 +78,31 @@ class SupabaseTableGateway {
     String table, {
     required String matchColumn,
     required Object matchValue,
+    String? orderBy,
+    bool ascending = true,
   }) =>
       _guard(() async {
-        final data = await Supabase.instance.client
+        final query = Supabase.instance.client
             .from(table)
             .select()
             .eq(matchColumn, matchValue);
+        final data = orderBy == null
+            ? await query
+            : await query.order(orderBy, ascending: ascending);
+        return List<Map<String, dynamic>>.from(data);
+      });
+
+  /// Selects all rows in [table], optionally ordered by [orderBy].
+  Future<List<Map<String, dynamic>>> selectAll(
+    String table, {
+    String? orderBy,
+    bool ascending = true,
+  }) =>
+      _guard(() async {
+        final query = Supabase.instance.client.from(table).select();
+        final data = orderBy == null
+            ? await query
+            : await query.order(orderBy, ascending: ascending);
         return List<Map<String, dynamic>>.from(data);
       });
 

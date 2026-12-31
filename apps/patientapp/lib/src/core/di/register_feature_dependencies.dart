@@ -209,7 +209,11 @@ void registerFeatureDependencies() {
   getIt
     ..registerLazySingleton<DashboardRepository>(
       () => DashboardRepositoryImpl(
-        remote: const DashboardRemoteDatasourceImpl(),
+        remote: DashboardRemoteDatasourceImpl(
+          gateway: SupabaseTableGateway(
+            clientProvider: getIt<SupabaseClientProvider>(),
+          ),
+        ),
       ),
     )
     ..registerLazySingleton<GetDashboardMetrics>(

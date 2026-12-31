@@ -9,6 +9,9 @@ abstract final class AssetConstants {
   static const String authIllustration =
       '${imagesCommonDir}auth_illustration.png';
 
+  /// Diet tracking salad bowl illustration asset path.
+  static const String dietSaladImage = '${imagesCommonDir}diet_salad.png';
+
   /// Onboarding imagery.
   static const String imagesOnboardingDir = 'assets/images/onboarding/';
 
