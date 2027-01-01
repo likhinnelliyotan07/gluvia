@@ -38,6 +38,15 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
   }
 
   @override
+  Future<bool> isOnboardingCompleted() async {
+    try {
+      return await _remote.isOnboardingCompleted();
+    } on NetworkException catch (error) {
+      throw NetworkFailure(message: error.message, code: error.code);
+    }
+  }
+
+  @override
   Future<void> submitOnboarding(PatientOnboardingData data) async {
     try {
       await _remote.persist(data);

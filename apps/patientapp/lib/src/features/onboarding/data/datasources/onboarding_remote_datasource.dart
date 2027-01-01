@@ -28,6 +28,9 @@ abstract class OnboardingRemoteDatasource {
     required Uint8List bytes,
     required String fileName,
   });
+
+  /// Returns `true` when the current patient has completed onboarding.
+  Future<bool> isOnboardingCompleted();
 }
 
 /// Supabase-backed implementation routed through
@@ -58,6 +61,20 @@ class OnboardingRemoteDatasourceImpl implements OnboardingRemoteDatasource {
       conditions: conditions.map((model) => model.toEntity()).toList(),
       dietTypes: dietTypes.map((model) => model.toEntity()).toList(),
     );
+  }
+
+  @override
+  Future<bool> isOnboardingCompleted() async {
+    final patientId = _gateway.currentUserId;
+    if (patientId == null) return false;
+    final rows = await _gateway.selectWhere(
+      'patients',
+      matchColumn: 'id',
+      matchValue: patientId,
+    );
+    final row = rows.firstOrNull;
+    if (row == null) return false;
+    return row['onboarding_completed_at'] != null;
   }
 
   @override

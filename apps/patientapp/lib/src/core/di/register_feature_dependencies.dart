@@ -17,6 +17,7 @@ import 'package:patientapp/src/features/profile/profile.dart';
 import 'package:patientapp/src/features/settings/settings.dart';
 import 'package:supabase_integration/supabase_integration.dart';
 
+import '../routing/onboarding_status_controller.dart';
 import 'injection_container.dart';
 
 /// Registers feature-level repositories, use cases and view models.
@@ -248,6 +249,11 @@ void registerFeatureDependencies() {
         getOnboardingOptions: getIt<GetOnboardingOptions>(),
         submitOnboarding: getIt<SubmitOnboarding>(),
         uploadAvatar: getIt<OnboardingRepository>().uploadAvatar,
+      ),
+    )
+    ..registerLazySingleton<OnboardingStatusController>(
+      () => OnboardingStatusController(
+        repository: getIt<OnboardingRepository>(),
       ),
     );
 

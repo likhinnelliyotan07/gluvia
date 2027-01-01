@@ -6,6 +6,7 @@ import 'package:glui/glui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection_container.dart';
+import '../../../../core/routing/onboarding_status_controller.dart';
 import '../view_model/onboarding_cubit.dart';
 import '../view_model/onboarding_state.dart';
 import '../widgets/emergency_contact_step.dart';
@@ -38,6 +39,7 @@ class _OnboardingView extends StatelessWidget {
     return BlocConsumer<OnboardingCubit, OnboardingState>(
       listener: (context, state) {
         if (state.isSubmitted) {
+          getIt<OnboardingStatusController>().markCompleted();
           context.go(RouteConstants.homePath);
         }
       },
@@ -51,7 +53,10 @@ class _OnboardingView extends StatelessWidget {
                     ? context.go(RouteConstants.homePath)
                     : cubit.previousStep(),
                 onSkip: state.isFirstStep
-                    ? () => context.go(RouteConstants.homePath)
+                    ? () {
+                        getIt<OnboardingStatusController>().markCompleted();
+                        context.go(RouteConstants.homePath);
+                      }
                     : null,
                 skipLabel: l10n.translate('onboardingSkip'),
               ),

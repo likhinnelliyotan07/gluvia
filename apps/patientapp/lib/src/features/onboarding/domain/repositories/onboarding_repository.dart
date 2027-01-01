@@ -16,4 +16,7 @@ abstract class OnboardingRepository {
 
   /// Submits the collected onboarding [data].
   Future<void> submitOnboarding(PatientOnboardingData data);
+
+  /// Returns `true` when the current patient has completed onboarding.
+  Future<bool> isOnboardingCompleted();
 }

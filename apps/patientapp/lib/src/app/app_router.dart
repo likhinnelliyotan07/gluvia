@@ -4,6 +4,7 @@ import 'package:glconstants/glconstants.dart';
 
 import '../core/di/injection_container.dart';
 import '../core/routing/go_router_auth_refresh.dart';
+import '../core/routing/onboarding_status_controller.dart';
 import '../core/routing/route_guard.dart';
 import '../features/authentication/authentication.dart';
 import '../features/dashboard/dashboard.dart';
@@ -28,18 +29,25 @@ import '../shell/navigation/app_shell.dart';
 
 /// Navigation graph for Gluvia Connect.
 class AppRouter {
-  AppRouter() : router = _buildRouter(getIt<AuthCubit>());
+  AppRouter()
+      : router = _buildRouter(
+          getIt<AuthCubit>(),
+          getIt<OnboardingStatusController>(),
+        );
 
   /// The configured router.
   final GoRouter router;
 }
 
-GoRouter _buildRouter(AuthCubit authCubit) {
+GoRouter _buildRouter(
+  AuthCubit authCubit,
+  OnboardingStatusController onboardingStatus,
+) {
   return GoRouter(
     initialLocation: RouteConstants.splashPath,
-    refreshListenable: GoRouterAuthRefresh(authCubit.stream),
+    refreshListenable: GoRouterAuthRefresh(authCubit.stream, onboardingStatus),
     redirect: (context, state) =>
-        AuthRouteGuard(authCubit).redirect(context, state),
+        AuthRouteGuard(authCubit, onboardingStatus).redirect(context, state),
     routes: [
       GoRoute(
         path: RouteConstants.splashPath,

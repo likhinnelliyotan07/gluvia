@@ -10,6 +10,9 @@ class _FakeOnboardingRepository implements OnboardingRepository {
   bool shouldFailOptions = false;
 
   @override
+  Future<bool> isOnboardingCompleted() async => false;
+
+  @override
   Future<String> uploadAvatar({
     required Uint8List bytes,
     required String fileName,
