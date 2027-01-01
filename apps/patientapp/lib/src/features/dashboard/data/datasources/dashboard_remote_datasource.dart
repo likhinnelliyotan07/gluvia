@@ -245,6 +245,7 @@ class DashboardRemoteDatasourceImpl implements DashboardRemoteDatasource {
         proteinG: (row['protein_g'] as num?)?.toDouble() ?? 0,
         fatG: (row['fat_g'] as num?)?.toDouble() ?? 0,
         glycemicIndex: (row['glycemic_index'] as num?)?.toInt(),
+        preparationMethod: (row['preparation_method'] as String?)?.trim(),
       );
 
   DietLogEntry _mapDietLog(Map<String, dynamic> row) => DietLogEntry(

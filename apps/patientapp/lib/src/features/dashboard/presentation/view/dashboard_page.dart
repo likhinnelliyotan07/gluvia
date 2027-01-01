@@ -133,7 +133,7 @@ class _DashboardView extends StatelessWidget {
                           context.go('/home/appointments'),
                       onViewReports: () => context.push('/glucose-reports'),
                       onTrackMeds: () => context.push('/health-tracking'),
-                      onLogActivity: () => context.push('/activity-tracking'),
+                      onLogActivity: () => context.push('/health-tracking'),
                       onTrackWeight: openWeightTarget,
                       onWaterTracker: () => context.push('/health-tracking'),
                     ),

@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gldesign/gldesign.dart';
 import 'package:glui/glui.dart';
-import 'package:health_tracking/health_tracking.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/extensions/context_extensions.dart';
-import '../widgets/health_metric_tile.dart';
+import '../view_model/health_tracking_cubit.dart';
+import '../view_model/health_tracking_state.dart';
+import '../widgets/activity_tracking_card.dart';
+import '../widgets/water_tracking_card.dart';
+import '../widgets/weight_tracking_card.dart';
 
-/// Page composing the shared health_tracking feature for Gluvia Connect.
+/// Tracking page for weight, water intake and activity.
 class HealthTrackingPage extends StatelessWidget {
   /// Creates the page.
   const HealthTrackingPage({super.key});
@@ -41,18 +44,27 @@ class _HealthTrackingPageView extends StatelessWidget {
                 retryLabel: l10n.commonRetry,
                 onRetry: () => context.read<HealthTrackingCubit>().load(),
               ),
-            HealthTrackingStatus.success when state.items.isEmpty =>
-              GlEmptyState(
-                title: l10n.commonEmptyTitle,
-                message: l10n.commonEmptyMessage,
-              ),
-            HealthTrackingStatus.success => ListView.separated(
-                padding: const EdgeInsets.all(GlSpacing.lg),
-                itemCount: state.items.length,
-                separatorBuilder: (_, __) =>
+            _ => RefreshIndicator(
+                onRefresh: context.read<HealthTrackingCubit>().load,
+                child: ListView(
+                  padding: const EdgeInsets.all(GlSpacing.lg),
+                  children: [
+                    WaterTrackingCard(state: state),
                     const SizedBox(height: GlSpacing.md),
-                itemBuilder: (context, index) => HealthMetricTile(
-                  item: state.items[index],
+                    WeightTrackingCard(state: state),
+                    const SizedBox(height: GlSpacing.md),
+                    ActivityTrackingCard(state: state),
+                    if (state.errorMessage != null) ...[
+                      const SizedBox(height: GlSpacing.md),
+                      Text(
+                        state.errorMessage!,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: Theme.of(context).colorScheme.error,
+                            ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
           };

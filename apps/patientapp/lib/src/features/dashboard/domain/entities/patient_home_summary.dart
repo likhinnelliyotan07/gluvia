@@ -13,6 +13,7 @@ class FoodItem extends Equatable {
     required this.proteinG,
     required this.fatG,
     this.glycemicIndex,
+    this.preparationMethod,
   });
 
   final String id;
@@ -25,6 +26,9 @@ class FoodItem extends Equatable {
   final double fatG;
   final int? glycemicIndex;
 
+  /// How the food is prepared, from the catalog.
+  final String? preparationMethod;
+
   @override
   List<Object?> get props => [
         id,
@@ -36,6 +40,7 @@ class FoodItem extends Equatable {
         proteinG,
         fatG,
         glycemicIndex,
+        preparationMethod,
       ];
 }
 

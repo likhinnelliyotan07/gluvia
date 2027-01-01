@@ -14,12 +14,18 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   final ProfileRepository _repository;
 
-  /// Loads the available UserProfiles.
+  /// Loads the signed-in user's profile.
   Future<void> load() async {
-    emit(state.copyWith(status: ProfileStatus.loading));
+    emit(
+      state.copyWith(
+        status: ProfileStatus.loading,
+        errorMessage: null,
+        successMessage: null,
+      ),
+    );
     try {
-      final items = await _repository.getUserProfiles();
-      emit(state.copyWith(status: ProfileStatus.success, items: items));
+      final profile = await _repository.getUserProfile();
+      emit(state.copyWith(status: ProfileStatus.success, profile: profile));
     } on Failure catch (error) {
       emit(
         state.copyWith(
@@ -27,12 +33,48 @@ class ProfileCubit extends Cubit<ProfileState> {
           errorMessage: error.message,
         ),
       );
+    } catch (error) {
+      emit(
+        state.copyWith(
+          status: ProfileStatus.failure,
+          errorMessage: error.toString(),
+        ),
+      );
     }
   }
 
-  /// UpdateUserProfile.
-  Future<void> updateUserProfile(UserProfile userProfile) async {
-    // TODO(profile): emit progress states and reload after mutation.
-    await _repository.updateUserProfile(userProfile);
+  /// Saves the edited [profile] and reloads it.
+  Future<void> save(UserProfile profile) async {
+    emit(
+      state.copyWith(
+        status: ProfileStatus.saving,
+        errorMessage: null,
+        successMessage: null,
+      ),
+    );
+    try {
+      await _repository.updateUserProfile(profile);
+      emit(
+        state.copyWith(
+          status: ProfileStatus.success,
+          profile: profile,
+          successMessage: 'profileSaved',
+        ),
+      );
+    } on Failure catch (error) {
+      emit(
+        state.copyWith(
+          status: ProfileStatus.success,
+          errorMessage: error.message,
+        ),
+      );
+    } catch (error) {
+      emit(
+        state.copyWith(
+          status: ProfileStatus.success,
+          errorMessage: error.toString(),
+        ),
+      );
+    }
   }
 }

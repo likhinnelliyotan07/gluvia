@@ -34,6 +34,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
   String _query = '';
   String _mealType = 'breakfast';
   double _servings = 1.0;
+  int? _expandedFoodIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -121,27 +122,102 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
                 itemBuilder: (context, index) {
                   final food = filtered[index];
                   final kcal = (food.calories * _servings).round();
-                  return ListTile(
-                    title: Text(food.name),
-                    subtitle: Text(
-                      '${food.servingLabel} • $kcal kcal • '
-                      'C ${(food.carbsG * _servings).round()}g  '
-                      'P ${(food.proteinG * _servings).round()}g',
-                    ),
-                    trailing: Icon(
-                      Icons.add_circle,
-                      color: splashTheme.buttonBackground,
-                    ),
-                    onTap: () {
-                      widget.onAddFood(food, _mealType, _servings);
-                      Navigator.of(context).pop();
-                    },
+                  final expanded = _expandedFoodIndex == index;
+                  return Column(
+                    children: [
+                      ListTile(
+                        title: Text(food.name),
+                        subtitle: Text(
+                          '${food.servingLabel} • $kcal kcal • '
+                          'C ${(food.carbsG * _servings).round()}g  '
+                          'P ${(food.proteinG * _servings).round()}g',
+                        ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (food.preparationMethod != null)
+                              IconButton(
+                                tooltip: l10n.translate(
+                                  'homePreparationMethod',
+                                ),
+                                icon: Icon(
+                                  expanded
+                                      ? Icons.expand_less
+                                      : Icons.menu_book_outlined,
+                                  color: splashTheme.buttonBackground,
+                                ),
+                                onPressed: () => setState(
+                                  () => _expandedFoodIndex =
+                                      expanded ? null : index,
+                                ),
+                              ),
+                            Icon(
+                              Icons.add_circle,
+                              color: splashTheme.buttonBackground,
+                            ),
+                          ],
+                        ),
+                        onTap: () {
+                          widget.onAddFood(food, _mealType, _servings);
+                          Navigator.of(context).pop();
+                        },
+                      ),
+                      if (expanded && food.preparationMethod != null)
+                        _PreparationMethodCard(text: food.preparationMethod!),
+                    ],
                   );
                 },
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Expandable card showing how a food is prepared.
+class _PreparationMethodCard extends StatelessWidget {
+  const _PreparationMethodCard({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final json = GlJsonLocalizations.of(context);
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: scheme.secondaryContainer.withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.restaurant_menu, size: 16, color: scheme.primary),
+              const SizedBox(width: 6),
+              Text(
+                json.translate('homePreparationMethod'),
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: scheme.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            text,
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: scheme.onSurface),
+          ),
+        ],
       ),
     );
   }

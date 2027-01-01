@@ -2,9 +2,9 @@ import '../entities/user_profile.dart';
 
 /// Contract for the profile repository.
 abstract class ProfileRepository {
-  /// Loads the available UserProfiles.
-  Future<List<UserProfile>> getUserProfiles();
+  /// Loads the signed-in user's profile.
+  Future<UserProfile> getUserProfile();
 
-  /// UpdateUserProfile.
-  Future<void> updateUserProfile(UserProfile userProfile);
+  /// Updates the signed-in user's [profile].
+  Future<void> updateUserProfile(UserProfile profile);
 }

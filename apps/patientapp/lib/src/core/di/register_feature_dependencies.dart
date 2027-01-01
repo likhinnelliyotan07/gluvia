@@ -1,6 +1,5 @@
 import 'package:cgm/cgm.dart';
 import 'package:reports/reports.dart';
-import 'package:health_tracking/health_tracking.dart';
 import 'package:appointments/appointments.dart';
 import 'package:health_plans/health_plans.dart';
 import 'package:meal_plans/meal_plans.dart';
@@ -9,6 +8,7 @@ import 'package:messaging/messaging.dart';
 import 'package:video_consultation/video_consultation.dart';
 import 'package:notifications/notifications.dart';
 import 'package:patientapp/src/features/dashboard/dashboard.dart';
+import 'package:patientapp/src/features/health_tracking/health_tracking.dart';
 import 'package:patientapp/src/features/onboarding/onboarding.dart';
 import 'package:patientapp/src/features/care_team/care_team.dart';
 import 'package:patientapp/src/features/food_diary/food_diary.dart';
@@ -61,19 +61,16 @@ void registerFeatureDependencies() {
       () => ReportsCubit(repository: getIt<ReportsRepository>()),
     );
 
-  // Shared feature: health_tracking.
+  // App feature: health_tracking (weight, water, activity).
   getIt
     ..registerLazySingleton<HealthTrackingRepository>(
       () => HealthTrackingRepositoryImpl(
-        remote: const HealthTrackingRemoteDatasourceImpl(),
-        local: HealthTrackingLocalDatasourceImpl(),
+        remote: HealthTrackingRemoteDatasourceImpl(
+          gateway: SupabaseTableGateway(
+            clientProvider: getIt<SupabaseClientProvider>(),
+          ),
+        ),
       ),
-    )
-    ..registerLazySingleton<GetHealthMetrics>(
-      () => GetHealthMetrics(getIt<HealthTrackingRepository>()),
-    )
-    ..registerLazySingleton<RecordHealthMetric>(
-      () => RecordHealthMetric(getIt<HealthTrackingRepository>()),
     )
     ..registerFactory<HealthTrackingCubit>(
       () => HealthTrackingCubit(repository: getIt<HealthTrackingRepository>()),
@@ -313,11 +310,15 @@ void registerFeatureDependencies() {
   getIt
     ..registerLazySingleton<ProfileRepository>(
       () => ProfileRepositoryImpl(
-        remote: const ProfileRemoteDatasourceImpl(),
+        remote: ProfileRemoteDatasourceImpl(
+          gateway: SupabaseTableGateway(
+            clientProvider: getIt<SupabaseClientProvider>(),
+          ),
+        ),
       ),
     )
-    ..registerLazySingleton<GetUserProfiles>(
-      () => GetUserProfiles(getIt<ProfileRepository>()),
+    ..registerLazySingleton<GetUserProfile>(
+      () => GetUserProfile(getIt<ProfileRepository>()),
     )
     ..registerLazySingleton<UpdateUserProfile>(
       () => UpdateUserProfile(getIt<ProfileRepository>()),
